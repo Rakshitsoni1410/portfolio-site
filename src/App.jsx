@@ -1353,6 +1353,17 @@ const CERTS = [
     type: "SKILL",
   },
   {
+  name: "Zoho ManageEngine",
+  icon: <FaServer />,
+  color: "#2f8d46",
+  link: "https://media.geeksforgeeks.org/courses/certificates/7eb3b8fa61109eabb0f7a5a73fe8b348.pdf",
+  platform: "GeeksforGeeks",
+  platformColor: "#2f8d46",
+  platformIcon: <SiGeeksforgeeks />,
+  badge: "Verified",
+  type: "SKILL",
+},
+  {
     name: "HTML, CSS & JavaScript",
     icon: <FaGlobe />,
     color: "#0056d3",
