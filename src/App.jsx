@@ -1363,6 +1363,17 @@ const CERTS = [
   badge: "Verified",
   type: "SKILL",
 },
+{
+  name: "Lyzr AI - Nation SkillUp",
+  icon: <FaRobot />,
+  color: "#2f8d46",
+  link: "https://www.geeksforgeeks.org/certificate/214fcff2fb64b830223a11f047f1a44b",
+  platform: "GeeksforGeeks",
+  platformColor: "#2f8d46",
+  platformIcon: <SiGeeksforgeeks />,
+  badge: "Verified",
+  type: "SKILL",
+},
   {
     name: "HTML, CSS & JavaScript",
     icon: <FaGlobe />,
