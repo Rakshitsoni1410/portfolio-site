@@ -49,6 +49,7 @@ import {
   SiSocketdotio,
   SiCoursera,
   SiGeeksforgeeks,
+  SiKaggle,
 } from "react-icons/si";
 /* ─── DATA ──────────────────────────────────────────────────── */
 const IBMIcon = ({ size = "text-base" }) => {
@@ -58,6 +59,8 @@ const IBMIcon = ({ size = "text-base" }) => {
     </span>
   );
 };
+
+const KAGGLE_URL = "https://www.kaggle.com/rakshitsoni11";
 
 const NAV_LINKS = [
   "About",
@@ -1107,7 +1110,31 @@ const TIMELINE = [
 ];
 
 /* ─── UPDATED CERTS DATA ─────────────────────────────────────── */
+const KAGGLE_1_YEAR_ICON =
+  "data:image/webp;base64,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";
+const KAGGLE_COMMUNITY_MEMBER_ICON =
+  "data:image/webp;base64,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";
 const CERTS = [
+  {
+    name: "1 Year on Kaggle",
+    icon: <img src={KAGGLE_1_YEAR_ICON} alt="" className="w-10 h-10 object-contain" />,
+    color: "#20beff",
+    link: KAGGLE_URL,
+    platform: "Kaggle",
+    platformColor: "#20beff",
+    platformIcon: <SiKaggle size={32} />,
+    badge: "Verified",
+  },
+  {
+    name: "Kaggle Community Member",
+    icon: <img src={KAGGLE_COMMUNITY_MEMBER_ICON} alt="" className="w-10 h-10 object-contain" />,
+    color: "#20beff",
+    link: KAGGLE_URL,
+    platform: "Kaggle",
+    platformColor: "#20beff",
+    platformIcon: <SiKaggle size={32} />,
+    badge: "Verified",
+  },
   {
     name: "Java (Basic)",
     icon: <FaJava />,
@@ -1445,12 +1472,9 @@ const CERTS = [
   type: "SKILL",
 },
 ];
-const awsCerts = CERTS.filter((cert) => cert.platform === "AWS");
-const ibmCerts = CERTS.filter((cert) => cert.platform === "IBM");
-const mongoCerts = CERTS.filter((cert) => cert.platform === "MongoDB");
-const hackerRankCerts = CERTS.filter((cert) => cert.platform === "HackerRank");
-const gfgCerts = CERTS.filter((cert) => cert.platform === "GeeksforGeeks");
-const courseraCerts = CERTS.filter((cert) => cert.platform === "Coursera");
+const PLATFORMS = [...new Set(CERTS.map((c) => c.platform))];
+const countFor = (platform) =>
+  CERTS.filter((c) => c.platform === platform).length;
 const BADGES = [
   { name: "Problem Solving", stars: 1, color: "#f4a27d" },
   { name: "Java", stars: 3, color: "#c8c8c8" },
@@ -1461,6 +1485,11 @@ const BADGES = [
   { name: "React", stars: 1, color: "#f4a27d" },
 ];
 const SOCIAL = [
+  {
+    label: "Kaggle",
+    icon: <SiKaggle size="1.6em" />,
+    url: KAGGLE_URL,
+  },
   {
     label: "GitHub",
     icon: <FaGithub />,
@@ -2452,7 +2481,7 @@ function CategoryCard({ group, index }) {
 function CertCard({ cert, index }) {
   const [hovered, setHovered] = useState(false);
   return (
-    <FadeIn delay={index * 0.06}>
+    <FadeIn delay={(index % 3) * 0.08} className="h-full">
       <a
         href={cert.link}
         target="_blank"
@@ -2484,8 +2513,8 @@ function CertCard({ cert, index }) {
               {cert.icon}
             </div>
             <span
-              className="text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"
-              style={{ background: cert.color + "18", color: cert.color }}
+              className="text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 text-gray-700 dark:text-gray-200"
+              style={{ background: cert.color + "25" }}
             >
               <FaCheckCircle size={8} />
               {cert.badge}
@@ -2509,7 +2538,7 @@ function CertCard({ cert, index }) {
             </div>
             <div
               className="flex items-center gap-1 text-xs font-medium transition-colors duration-200"
-              style={{ color: hovered ? cert.color : "#94a3b8" }}
+              style={{ color: hovered ? "#2563eb" : "#94a3b8" }}
             >
               View <FaExternalLinkAlt size={8} />
             </div>
@@ -2527,6 +2556,13 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [certFilter, setCertFilter] = useState("All");
+  const [showAllCerts, setShowAllCerts] = useState(false);
+  const filteredCerts =
+    certFilter === "All"
+      ? CERTS
+      : CERTS.filter((c) => c.platform === certFilter);
+  const visibleCerts = showAllCerts ? filteredCerts : filteredCerts.slice(0, 9);
   const activeSection = useScrollSpy(NAV_LINKS);
   const timelineTrackRef = useRef(null);
   const timelineProgress = useScrollProgress(timelineTrackRef);
@@ -2570,7 +2606,7 @@ export default function App() {
             <span className="font-black text-blue-600 dark:text-blue-400 text-xl tracking-tight">
               RS.
             </span>
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden lg:flex items-center gap-1">
               {NAV_LINKS.map((link) => (
                 <button
                   key={link}
@@ -2588,6 +2624,7 @@ export default function App() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setDarkMode(!darkMode)}
+                aria-label="Toggle dark mode"
                 className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition"
               >
                 {darkMode ? <FaSun size={13} /> : <FaMoon size={13} />}
@@ -2599,7 +2636,8 @@ export default function App() {
                 <FaEnvelope size={10} /> Hire Me
               </button>
               <button
-                className="md:hidden p-2 rounded-full bg-gray-100 dark:bg-gray-800"
+                aria-label="Toggle menu"
+                className="lg:hidden p-2 rounded-full bg-gray-100 dark:bg-gray-800"
                 onClick={() => setMenuOpen(!menuOpen)}
               >
                 {menuOpen ? <FaTimes size={13} /> : <FaBars size={13} />}
@@ -2607,7 +2645,7 @@ export default function App() {
             </div>
           </div>
           {menuOpen && (
-            <div className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 px-4 py-3 flex flex-col gap-1">
+            <div className="lg:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 px-4 py-3 flex flex-col gap-1">
               {NAV_LINKS.map((link) => (
                 <button
                   key={link}
@@ -3400,30 +3438,6 @@ export default function App() {
                   url: "https://www.hackerrank.com/profile/rakshitsoni544",
                   cls: "border-green-300 dark:border-green-800 text-green-600 dark:text-green-400",
                 },
-                {
-                  name: "Frontend Developer (React)",
-                  icon: <FaReact />,
-                  color: "#61dafb",
-                  bgColor: "#61dafb10",
-                  borderColor: "#61dafb40",
-                  link: "https://www.hackerrank.com/profile/rakshitsoni544",
-                  platform: "HackerRank",
-                  platformColor: "#2ec866",
-                  platformIcon: <FaHackerrank />,
-                  badge: "Role Certified",
-                },
-                {
-                  name: "C# (Basic)",
-                  icon: <FaCode />,
-                  color: "#9b4f96",
-                  bgColor: "#9b4f9610",
-                  borderColor: "#9b4f9640",
-                  link: "https://www.hackerrank.com/profile/rakshitsoni544",
-                  platform: "HackerRank",
-                  platformColor: "#2ec866",
-                  platformIcon: <FaHackerrank />,
-                  badge: "Certified",
-                },
               ].map((p) => (
                 <a
                   key={p.label}
@@ -3568,8 +3582,7 @@ export default function App() {
                     Certifications & Badges
                   </h2>
                   <p className="text-gray-400 text-sm mt-1">
-                    Verified credentials from HackerRank, GeeksforGeeks &
-                    Coursera
+                    {CERTS.length} credentials from {PLATFORMS.join(", ")}
                   </p>
                   <div className="mt-3 h-1 w-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full" />
                 </div>
@@ -3586,84 +3599,60 @@ export default function App() {
               </div>
             </FadeIn>
 
-            {/* Platform summary */}
-            <FadeIn delay={0.05} className="mb-10">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="flex items-center gap-4 bg-[#2ec866]/5 dark:bg-[#2ec866]/10 border border-[#2ec866]/20 rounded-2xl p-4">
-                  <div className="w-12 h-12 bg-[#2ec866]/15 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <FaHackerrank size={24} className="text-[#2ec866]" />
-                  </div>
-                  <div>
-                    <div className="text-xl font-bold text-gray-900 dark:text-white">
-                      12
-                    </div>
-                    <div className="text-xs text-gray-500 dark:text-gray-400">
-                      HackerRank Certificates
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4 bg-[#2f8d46]/5 dark:bg-[#2f8d46]/10 border border-[#2f8d46]/20 rounded-2xl p-4">
-                  <div className="w-12 h-12 bg-[#2f8d46]/15 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <SiGeeksforgeeks size={24} className="text-[#2f8d46]" />
-                  </div>
-                  <div>
-                    <div className="text-xl font-bold text-gray-900 dark:text-white">
-                      10
-                    </div>
-                    <div className="text-xs text-gray-500 dark:text-gray-400">
-                      GeeksforGeeks Certificates
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4 bg-[#0056d3]/5 dark:bg-[#0056d3]/10 border border-[#0056d3]/20 rounded-2xl p-4">
-                  <div className="w-12 h-12 bg-[#0056d3]/15 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <SiCoursera size={24} className="text-[#0056d3]" />
-                  </div>
-                  <div>
-                    <div className="text-xl font-bold text-gray-900 dark:text-white">
-                      1
-                    </div>
-                    <div className="text-xs text-gray-500 dark:text-gray-400">
-                      Coursera Certificate
-                    </div>
-                  </div>
-                </div>
+            {/* Platform filter */}
+            <FadeIn delay={0.05} className="mb-8">
+              <div className="flex flex-wrap gap-2">
+                {["All", ...PLATFORMS].map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    aria-pressed={certFilter === p}
+                    onClick={() => {
+                      setCertFilter(p);
+                      setShowAllCerts(false);
+                    }}
+                    className={`px-4 py-2 rounded-full text-sm font-medium border transition ${
+                      certFilter === p
+                        ? "bg-blue-600 border-blue-600 text-white"
+                        : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-blue-400"
+                    }`}
+                  >
+                    {p}
+                    <span className="ml-2 text-xs opacity-70">
+                      {p === "All" ? CERTS.length : countFor(p)}
+                    </span>
+                  </button>
+                ))}
               </div>
-              <div className="flex items-center gap-4 bg-orange-500/5 dark:bg-orange-500/10 border border-orange-500/20 rounded-2xl p-4">
-                <div className="w-12 h-12 bg-orange-500/15 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <FaAward size={24} className="text-orange-500" />
-                </div>
-                <div>
-                  <div className="text-xl font-bold text-gray-900 dark:text-white">
-                    2
-                  </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400">
-                    Credly Certificate
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-4 bg-[#ff9900]/5 dark:bg-[#ff9900]/10 border border-[#ff9900]/20 rounded-2xl p-4">
-  <div className="w-12 h-12 bg-[#ff9900]/15 rounded-xl flex items-center justify-center flex-shrink-0">
-    <FaCloud size={24} className="text-[#ff9900]" />
-  </div>
-  <div>
-    <div className="text-xl font-bold text-gray-900 dark:text-white">
-      1
-    </div>
-    <div className="text-xs text-gray-500 dark:text-gray-400">
-      AWS Certificates
-    </div>
-  </div>
-</div>
             </FadeIn>
 
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {visibleCerts.map((cert, i) => (
+                <CertCard key={cert.platform + cert.name} cert={cert} index={i} />
+              ))}
+            </div>
+
+            {filteredCerts.length > 9 && (
+              <div className="mt-8 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllCerts(!showAllCerts)}
+                  className="px-5 py-2.5 rounded-full border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-sm font-medium hover:bg-blue-50 dark:hover:bg-blue-900/30 transition"
+                >
+                  {showAllCerts
+                    ? "Show fewer"
+                    : `Show all ${filteredCerts.length} certificates`}
+                </button>
+              </div>
+            )}
+
             {/* ── MY BADGES (HackerRank style hexagons) ── */}
-            <FadeIn delay={0.1} className="mb-10">
+            <FadeIn delay={0.1} className="mt-12">
               <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6">
                 <div className="flex items-center gap-2 mb-6">
                   <FaMedal className="text-yellow-500" size={18} />
                   <h3 className="text-base font-bold text-gray-900 dark:text-white">
-                    My Badges
+                    HackerRank Badges
                   </h3>
                   <span className="ml-auto text-xs text-gray-400 bg-gray-100 dark:bg-gray-700 px-2.5 py-1 rounded-full">
                     {BADGES.length} Badges
@@ -3704,7 +3693,7 @@ export default function App() {
                             />
                           </svg>
                           {/* Badge name inside hex */}
-                          <div className="absolute inset-0 flex flex-col items-center justify-center px-1">
+                          <div className="absolute inset-0 flex flex-col items-center justify-center px-2.5">
                             <span className="text-[9px] font-bold text-white text-center leading-tight drop-shadow">
                               {badge.name}
                             </span>
@@ -3728,342 +3717,6 @@ export default function App() {
                 </div>
               </div>
             </FadeIn>
-
-            {/* HACKERRANK CERTIFICATES */}
-            <FadeIn delay={0.15} className="mb-14">
-              <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white flex items-center gap-2">
-                <FaHackerrank className="text-[#2ec866]" />
-                HackerRank Certificates
-              </h3>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {hackerRankCerts.map((cert, i) => (
-                  <a
-                    key={i}
-                    href={cert.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-[#f6f6f6] rounded-2xl p-4 shadow-lg hover:shadow-xl hover:-translate-y-2 transition-all"
-                  >
-                    <div className="border border-gray-300 rounded-xl p-5 bg-white">
-                      <div className="text-center">
-                        <p className="text-lg font-serif font-bold text-gray-800">
-                          Certificate of Accomplishment
-                        </p>
-
-                        <div className="my-4 bg-[#1b1b2d] text-white py-2 px-4 rounded-md text-sm font-semibold">
-                          {cert.name}
-                        </div>
-
-                        <p className="text-xs text-gray-500 mt-4">
-                          Presented to
-                        </p>
-
-                        <p className="text-2xl italic font-serif text-gray-800 mt-2">
-                          Rakshit R Soni
-                        </p>
-
-                        <div className="w-full h-[1px] bg-gray-300 my-4"></div>
-
-                        <p className="text-xs text-gray-500">
-                          HackerRank Verified Certificate
-                        </p>
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </FadeIn>
-
-            {/* GFG CERTIFICATES */}
-            <FadeIn delay={0.2} className="mb-14">
-              <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white flex items-center gap-2">
-                <SiGeeksforgeeks className="text-[#2f8d46]" />
-                GeeksforGeeks Certificates
-              </h3>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {gfgCerts.map((cert, i) => (
-                  <a
-                    key={i}
-                    href={cert.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-white rounded-2xl p-4 shadow-lg border hover:-translate-y-2 hover:shadow-xl transition-all"
-                  >
-                    <div className="border-4 border-[#2f8d46] rounded-xl p-5 h-full">
-                      <div className="text-center">
-                        <p className="text-sm font-bold text-[#2f8d46]">
-                          CERTIFICATE OF COMPLETION
-                        </p>
-
-                        <div
-                          className="text-4xl flex justify-center my-4"
-                          style={{ color: cert.color }}
-                        >
-                          {cert.icon}
-                        </div>
-
-                        <h4 className="font-bold text-lg min-h-[60px] text-gray-900">
-                          {cert.name}
-                        </h4>
-
-                        <p className="text-sm text-gray-500 mt-4">Awarded to</p>
-                        <p className="text-lg font-semibold mt-1 text-gray-800">
-                          Rakshit R Soni
-                        </p>
-
-                        <div className="mt-6 border-t pt-4">
-                          <p className="text-xs text-gray-500">
-                            GeeksforGeeks Verified
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </FadeIn>
-
-            {/* COURSERA CERTIFICATES */}
-            <FadeIn delay={0.25} className="mb-8">
-              <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white flex items-center gap-2">
-                <SiCoursera className="text-[#0056d3]" />
-                Coursera Certificates
-              </h3>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {courseraCerts.map((cert, i) => (
-                  <a
-                    key={i}
-                    href={cert.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group bg-[#f8f8f8] rounded-2xl p-3 shadow-lg hover:shadow-xl hover:-translate-y-2 transition-all"
-                  >
-                    <div className="bg-white border-[6px] border-gray-300 rounded-lg overflow-hidden min-h-[260px]">
-                      <div className="flex h-full">
-                        {/* LEFT SIDE */}
-                        <div className="flex-1 p-7 flex flex-col justify-between">
-                          <div>
-                            <p className="text-xs uppercase tracking-[0.25em] text-gray-500">
-                              Course Certificate
-                            </p>
-
-                            <div className="w-14 h-[2px] bg-[#0056d3] mt-3 mb-5"></div>
-
-                            <h4 className="text-2xl font-serif text-gray-900">
-                              Rakshit Riteshkumar Soni
-                            </h4>
-
-                            <p className="text-sm text-gray-500 mt-3">
-                              has successfully completed
-                            </p>
-
-                            <p className="text-lg font-semibold text-gray-800 mt-5 leading-relaxed">
-                              {cert.name}
-                            </p>
-                          </div>
-
-                          <div className="pt-6">
-                            <div className="w-44 h-[1px] bg-gray-400 mb-2"></div>
-                            <p className="text-xs text-gray-500">
-                              Verified by Coursera
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* RIGHT RIBBON */}
-                        <div className="w-36 bg-gradient-to-b from-gray-100 to-gray-200 border-l relative flex flex-col items-center justify-center">
-                          <div className="absolute inset-x-0 bottom-0 h-8 bg-gray-200 [clip-path:polygon(0_0,100%_0,50%_100%)]" />
-
-                          <p className="text-xs tracking-[0.25em] font-semibold text-gray-600 mb-4 text-center">
-                            COURSE CERTIFICATE
-                          </p>
-
-                          <div className="w-20 h-20 rounded-full border-4 border-gray-400 flex items-center justify-center bg-white shadow-inner">
-                            <SiCoursera size={38} className="text-[#0056d3]" />
-                          </div>
-
-                          <p className="text-[10px] mt-4 font-semibold text-gray-500">
-                            CERTIFIED
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </FadeIn>
-            {/* MONGODB CERTIFICATES */}
-            <FadeIn delay={0.3} className="mb-8">
-              <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white flex items-center gap-2">
-                <SiMongodb className="text-[#00ED64]" />
-                MongoDB Certificates
-              </h3>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {mongoCerts.map((cert, i) => (
-                  <a
-                    key={i}
-                    href={cert.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group bg-[#0d1117] rounded-2xl p-4 shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all"
-                  >
-                    <div className="border border-[#00ED64]/30 rounded-xl p-6 bg-gradient-to-br from-[#001E2B] to-[#0d1117] min-h-[240px]">
-                      <div className="flex flex-col h-full justify-between">
-                        <div>
-                          <div className="flex justify-between items-center mb-6">
-                            <SiMongodb size={38} className="text-[#00ED64]" />
-                            <span className="text-xs text-[#00ED64] font-semibold">
-                              VERIFIED BADGE
-                            </span>
-                          </div>
-
-                          <p className="text-sm text-gray-400 mb-3">
-                            Skill Certification
-                          </p>
-
-                          <h4 className="text-2xl font-bold text-white mb-5">
-                            {cert.name}
-                          </h4>
-
-                          <p className="text-sm text-gray-400">Awarded to</p>
-                          <p className="text-lg font-semibold text-white mt-1">
-                            Rakshit Riteshkumar Soni
-                          </p>
-                        </div>
-
-                        <div className="mt-8 pt-4 border-t border-[#00ED64]/20">
-                          <p className="text-xs text-gray-500">
-                            Issued via Credly • MongoDB
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </FadeIn>
-            {/* IBM CERTIFICATES */}
-            <FadeIn delay={0.35} className="mb-8">
-              <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white flex items-center gap-2">
-                <IBMIcon />
-                IBM Certificates
-              </h3>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {ibmCerts.map((cert, i) => (
-                  <a
-                    key={i}
-                    href={cert.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group bg-[#161616] rounded-2xl p-4 shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all"
-                  >
-                    <div className="border border-[#0f62fe]/30 rounded-xl p-6 bg-gradient-to-br from-[#161616] to-[#262626] min-h-[240px]">
-                      <div className="flex flex-col h-full justify-between">
-                        <div>
-                          <div className="flex justify-between items-center mb-6">
-                            <IBMIcon size="text-2xl" />
-                            <span className="text-xs text-[#78a9ff] font-semibold">
-                              VERIFIED
-                            </span>
-                          </div>
-
-                          <p className="text-sm text-gray-400 mb-3">
-                            IBM SkillsBuild Certification
-                          </p>
-
-                          <h4 className="text-2xl font-bold text-white mb-5">
-                            {cert.name}
-                          </h4>
-
-                          <p className="text-sm text-gray-400">Awarded to</p>
-                          <p className="text-lg font-semibold text-white mt-1">
-                            Rakshit Riteshkumar Soni
-                          </p>
-                        </div>
-
-                        <div className="mt-8 pt-4 border-t border-[#0f62fe]/20">
-                          <p className="text-xs text-gray-500">
-                            Issued via IBM SkillsBuild
-                          </p>
-                          <p className="text-sm text-gray-400 mb-3">
-                            IBM SkillsBuild Certification
-                          </p>
-
-                          <h4 className="text-2xl font-bold text-white mb-5">
-                            {cert.name}
-                          </h4>
-
-                          <p className="text-sm text-gray-400">Awarded to</p>
-                          <p className="text-lg font-semibold text-white mt-1">
-                            Rakshit Riteshkumar Soni
-                          </p>
-
-                          <div className="mt-8 pt-4 border-t border-[#0f62fe]/20">
-                            <p className="text-xs text-gray-500">
-                              AI • Prompt Engineering • Granite Models
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </FadeIn>
-            {/* AWS CERTIFICATES */}
-<FadeIn delay={0.3} className="mb-14">
-  <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white flex items-center gap-2">
-    <FaCloud className="text-[#ff9900]" />
-    AWS Certificates
-  </h3>
-
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    {awsCerts.map((cert, i) => (
-      <a
-        key={i}
-        href={cert.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="bg-white rounded-2xl p-4 shadow-lg border hover:-translate-y-2 hover:shadow-xl transition-all"
-      >
-        <div className="border-4 border-[#ff9900] rounded-xl p-5 h-full bg-gradient-to-br from-white to-orange-50">
-          <div className="text-center">
-            <p className="text-sm font-bold text-[#ff9900]">
-              AWS TRAINING & CERTIFICATION
-            </p>
-
-            <div
-              className="text-4xl flex justify-center my-4"
-              style={{ color: cert.color }}
-            >
-              {cert.icon}
-            </div>
-
-            <h4 className="font-bold text-lg min-h-[60px] text-gray-900">
-              {cert.name}
-            </h4>
-
-            <p className="text-sm text-gray-500 mt-4">Awarded to</p>
-            <p className="text-lg font-semibold mt-1 text-gray-800">
-              Rakshit R Soni
-            </p>
-
-            <div className="mt-6 border-t pt-4">
-              <p className="text-xs text-gray-500">
-                AWS Verified Certificate
-              </p>
-            </div>
-          </div>
-        </div>
-      </a>
-    ))}
-  </div>
-</FadeIn>
           </div>
         </section>
 
