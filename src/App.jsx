@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState } from "react";
 import {
   FaSun,
   FaRobot,
@@ -13,7 +13,6 @@ import {
   FaDatabase,
   FaLaptopCode,
   FaJs,
-  FaAward,
   FaReact,
   FaNodeJs,
   FaHtml5,
@@ -21,22 +20,9 @@ import {
   FaBootstrap,
   FaPhp,
   FaCode,
-  FaBars,
-  FaTimes,
-  FaExternalLinkAlt,
   FaDownload,
-  FaEnvelope,
-  FaMapMarkerAlt,
-  FaPhone,
-  FaRocket,
-  FaMobile,
   FaServer,
   FaShieldAlt,
-  FaClock,
-  FaCheckCircle,
-  FaTrophy,
-  FaMedal,
-  FaStar,
 } from "react-icons/fa";
 import {
   SiMongodb,
@@ -51,7 +37,9 @@ import {
   SiGeeksforgeeks,
   SiKaggle,
 } from "react-icons/si";
-/* ─── DATA ──────────────────────────────────────────────────── */
+/* ─── DATA ─── */
+const KAGGLE_URL = "https://www.kaggle.com/rakshitsoni11";
+
 const IBMIcon = ({ size = "text-base" }) => {
   return (
     <span className={`${size} font-black tracking-[0.25em] text-[#0f62fe]`}>
@@ -59,41 +47,6 @@ const IBMIcon = ({ size = "text-base" }) => {
     </span>
   );
 };
-
-const KAGGLE_URL = "https://www.kaggle.com/rakshitsoni11";
-
-const NAV_LINKS = [
-  "About",
-  "Skills",
-  "Services",
-  "Projects",
-  "Stats",
-  "Timeline",
-  "Certifications",
-  "Contact",
-];
-
-const TYPING_TEXTS = [
-  "Full Stack Developer",
-  "MERN Stack Engineer",
-  "Java Spring Boot Dev",
-  "Flutter Mobile Dev",
-  "Open to Work 🚀",
-];
-
-const MARQUEE_ITEMS = [
-  "🧠 357+ LeetCode Problems",
-  "⭐ Contest Rating 1416",
-  "🔥 115-Day Streak",
-  "📦 1,009+ GitHub Contributions",
-  "🚀 9+ Projects Shipped", // change 7 to 8
-  "💸 Bill Splitter — Java + React", // add this
-  "💻 MERN Stack Expert",
-  "☕ Java Spring Boot",
-  "📱 Flutter Mobile Dev",
-  "🌐 10+ Technologies",
-  "✅ Available for Hire",
-];
 
 const SKILLS = [
   {
@@ -140,45 +93,6 @@ const SKILLS = [
       { name: "REST APIs", icon: <FaServer />, color: "#0ea5e9" },
       { name: "Firebase", icon: <FaDatabase />, color: "#ffca28" },
     ],
-  },
-];
-
-const SERVICES = [
-  {
-    icon: <FaReact size={26} />,
-    color: "#0ea5e9",
-    title: "Full Stack Web Apps",
-    desc: "End-to-end MERN stack applications — from REST API design to responsive React UI. Scalable, fast, and production-ready.",
-  },
-  {
-    icon: <FaServer size={26} />,
-    color: "#8b5cf6",
-    title: "Backend API Development",
-    desc: "RESTful APIs with Node.js/Express or Java Spring Boot. JWT authentication, role-based access, clean architecture.",
-  },
-  {
-    icon: <FaMobile size={26} />,
-    color: "#22c55e",
-    title: "Mobile App Development",
-    desc: "Cross-platform Flutter apps for Android & iOS. Real-time features, offline-first storage, smooth UX.",
-  },
-  {
-    icon: <FaShieldAlt size={26} />,
-    color: "#f59e0b",
-    title: "Real-Time Systems",
-    desc: "Live features using Socket.io WebSockets — chat apps, ride tracking, live dashboards, notifications.",
-  },
-  {
-    icon: <FaDatabase size={26} />,
-    color: "#ec4899",
-    title: "Database Design",
-    desc: "MongoDB and MySQL schema design, query optimization, and integration with Node.js, Spring Boot, or Django backends.",
-  },
-  {
-    icon: <FaRocket size={26} />,
-    color: "#f97316",
-    title: "MVP Development",
-    desc: "Got an idea? I'll help you build a working MVP fast — full stack, deployed, and ready to demo to investors.",
   },
 ];
 
@@ -1475,15 +1389,6 @@ const CERTS = [
 const PLATFORMS = [...new Set(CERTS.map((c) => c.platform))];
 const countFor = (platform) =>
   CERTS.filter((c) => c.platform === platform).length;
-const BADGES = [
-  { name: "Problem Solving", stars: 1, color: "#f4a27d" },
-  { name: "Java", stars: 3, color: "#c8c8c8" },
-  { name: "Python", stars: 2, color: "#f4a27d" },
-  { name: "Days of Code", stars: 5, color: "#f5c518" },
-  { name: "Days of JS", stars: 2, color: "#f4a27d" },
-  { name: "SQL", stars: 2, color: "#f4a27d" },
-  { name: "React", stars: 1, color: "#f4a27d" },
-];
 const SOCIAL = [
   {
     label: "Kaggle",
@@ -1516,2460 +1421,320 @@ const SOCIAL = [
     url: "https://www.geeksforgeeks.org/user/rakshitsoni1410/",
   },
 ];
-{
-  /* ── SERVICES ── */
+
+
+const RESUME =
+  "https://hackerrank-resume.s3.us-east-1.amazonaws.com/uploads/22674395/MjI2NzQzOTU=.pdf";
+const NAV = ["Projects", "Skills", "Experience", "Certificates", "Contact"];
+
+const CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&display=swap');
+html{scroll-behavior:smooth}
+body{margin:0}
+.rs{--bg:#fff;--soft:#f1f4f9;--ink:#14213d;--muted:#526079;--line:#d9e0ec;--blue:#2447d8;--on:#fff;
+  background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 'Source Sans 3',system-ui,sans-serif;min-height:100vh}
+.rs.dark{--bg:#101728;--soft:#18213a;--ink:#eef2fb;--muted:#a9b5cc;--line:#2b3654;--blue:#8fa6ff;--on:#101728}
+.rs *{box-sizing:border-box}
+.rs h1,.rs h2,.rs h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.rs p{margin:0}
+.rs a{color:var(--blue);text-underline-offset:3px}
+.rs :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+.top nav{display:flex;gap:20px;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;border:1.5px solid var(--blue);
+  background:transparent;color:var(--blue);font:600 1rem 'Source Sans 3',system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.rs a.btn.solid,.btn.solid{background:var(--blue);color:var(--on)}
+.hero{display:grid;grid-template-columns:1fr 260px;gap:48px;align-items:center;padding-top:72px;padding-bottom:64px}
+.hero h1{font-size:clamp(3rem,9vw,5.75rem);font-weight:800;letter-spacing:-.025em}
+.lead{font-size:1.3rem;max-width:34ch;margin-top:20px!important}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:120px 120px 12px 12px;background:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:2px solid var(--ink);padding:18px 0 0;margin:0 auto 24px;width:calc(100% - 40px);max-width:1000px}
+.facts dt{color:var(--muted);font-size:.95rem}
+.facts dd{margin:2px 0 0;font-weight:600}
+.sec{padding:72px 0;scroll-margin-top:60px}
+.sec.alt{background:var(--soft)}
+.sec h2{font-size:2.25rem;margin-bottom:32px}
+.feature{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;background:var(--soft);border-radius:20px;padding:32px}
+.rs h3{font-size:1.4rem;font-weight:600}
+.muted{color:var(--muted)}
+.tech{margin-top:10px!important;color:var(--muted);font-size:.95rem}
+.links{display:flex;gap:18px;margin-top:14px;font-weight:600}
+.split{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:24px}
+.split label{display:block;font-size:.95rem;color:var(--muted);margin-bottom:14px}
+.split input,.form input,.form textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font:inherit}
+.share{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding:7px 0;font-variant-numeric:tabular-nums}
+.list{margin-top:24px}
+.thumb{aspect-ratio:2/1;margin-bottom:14px;border-radius:10px;overflow:hidden;background:#0f172a}
+.thumb svg{display:block;width:100%;height:100%}
+.thumb.big{margin-bottom:20px}
+.item{display:grid;grid-template-columns:1fr 1.5fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.lines{display:grid;grid-template-columns:200px 1fr;gap:16px 32px}
+.lines strong{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:1.15rem}
+.time{list-style:none;padding:0;margin:0}
+.time li{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.rs a.cert{display:flex;gap:12px;align-items:center;padding:14px;border-radius:10px;background:var(--bg);
+  border:1px solid var(--line);color:var(--ink);text-decoration:none;line-height:1.3}
+.rs a.cert:hover{border-color:var(--blue)}
+.cert i{width:40px;flex:none;display:flex;justify-content:center;font-size:1.5rem;font-style:normal}
+.cert small{display:block;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.form{display:grid;gap:12px}
+@media(max-width:760px){
+  .hero,.feature,.item,.two,.lines{grid-template-columns:1fr}
+  .hero{padding-top:40px;gap:32px}
+  .photo{max-width:220px;order:-1}
+  .facts{grid-template-columns:1fr 1fr}
+  .certs{grid-template-columns:1fr}
+  .lines{gap:4px}.lines span{margin-bottom:14px}
+  .feature{padding:20px}
+  .top{position:static}.top .wrap{padding-top:10px;padding-bottom:10px}
 }
-{
-  /* Add this helper near your other small utility functions, outside the App component */
-}
-function toComponentTag(title) {
-  return title
-    .replace(/[^a-zA-Z0-9 ]/g, "")
-    .split(" ")
-    .filter(Boolean)
-    .map((w) => w[0].toUpperCase() + w.slice(1))
-    .join("");
-}
-/* ─── SKILL ILLUSTRATIONS ────────────────────────────────────── */
-function FrontendIllustration() {
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+`;
+
+function Links({ p }) {
   return (
-    <svg
-      viewBox="0 0 120 80"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-full"
-    >
-      {/* Browser window */}
-      <rect x="6" y="8" width="108" height="64" rx="7" fill="#0f172a" />
-      <rect x="6" y="8" width="108" height="20" rx="7" fill="#1e293b" />
-      <rect x="6" y="20" width="108" height="8" fill="#1e293b" />
-      {/* Traffic lights */}
-      <circle cx="17" cy="18" r="3.5" fill="#ef4444" />
-      <circle cx="27" cy="18" r="3.5" fill="#f59e0b" />
-      <circle cx="37" cy="18" r="3.5" fill="#22c55e" />
-      {/* URL bar */}
-      <rect x="46" y="13" width="56" height="10" rx="5" fill="#334155" />
-      <circle cx="51" cy="18" r="2.5" fill="#64748b" />
-      <rect x="56" y="16" width="30" height="4" rx="2" fill="#475569" />
-      {/* Code lines */}
-      <rect x="14" y="34" width="22" height="3" rx="1.5" fill="#f97316" />
-      <rect x="40" y="34" width="30" height="3" rx="1.5" fill="#61dafb" />
-      <rect x="74" y="34" width="14" height="3" rx="1.5" fill="#f97316" />
-      <rect x="18" y="41" width="35" height="3" rx="1.5" fill="#a78bfa" />
-      <rect x="57" y="41" width="20" height="3" rx="1.5" fill="#34d399" />
-      <rect x="14" y="48" width="15" height="3" rx="1.5" fill="#f97316" />
-      <rect x="33" y="48" width="45" height="3" rx="1.5" fill="#fbbf24" />
-      <rect x="14" y="55" width="28" height="3" rx="1.5" fill="#61dafb" />
-      <rect x="46" y="55" width="22" height="3" rx="1.5" fill="#a78bfa" />
-      {/* React logo small */}
-      <circle
-        cx="98"
-        cy="52"
-        r="6"
-        fill="none"
-        stroke="#61dafb"
-        strokeWidth="1.2"
-      />
-      <ellipse
-        cx="98"
-        cy="52"
-        rx="10"
-        ry="4"
-        fill="none"
-        stroke="#61dafb"
-        strokeWidth="0.8"
-        opacity="0.6"
-      />
-      <ellipse
-        cx="98"
-        cy="52"
-        rx="10"
-        ry="4"
-        fill="none"
-        stroke="#61dafb"
-        strokeWidth="0.8"
-        opacity="0.6"
-        transform="rotate(60 98 52)"
-      />
-      <ellipse
-        cx="98"
-        cy="52"
-        rx="10"
-        ry="4"
-        fill="none"
-        stroke="#61dafb"
-        strokeWidth="0.8"
-        opacity="0.6"
-        transform="rotate(120 98 52)"
-      />
-      <circle cx="98" cy="52" r="2" fill="#61dafb" />
-    </svg>
-  );
-}
-
-function BackendIllustration() {
-  return (
-    <svg
-      viewBox="0 0 120 80"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-full"
-    >
-      {/* Server racks */}
-      <rect
-        x="10"
-        y="8"
-        width="100"
-        height="16"
-        rx="4"
-        fill="#1e293b"
-        stroke="#334155"
-        strokeWidth="1"
-      />
-      <circle cx="20" cy="16" r="3" fill="#22c55e" />
-      <rect x="28" y="13" width="40" height="6" rx="3" fill="#334155" />
-      <rect x="72" y="13" width="8" height="6" rx="2" fill="#475569" />
-      <rect x="84" y="13" width="8" height="6" rx="2" fill="#475569" />
-      <rect
-        x="96"
-        y="14"
-        width="6"
-        height="4"
-        rx="1"
-        fill="#22c55e"
-        opacity="0.7"
-      />
-
-      <rect
-        x="10"
-        y="28"
-        width="100"
-        height="16"
-        rx="4"
-        fill="#1e293b"
-        stroke="#334155"
-        strokeWidth="1"
-      />
-      <circle cx="20" cy="36" r="3" fill="#f59e0b" />
-      <rect x="28" y="33" width="40" height="6" rx="3" fill="#334155" />
-      <rect x="72" y="33" width="8" height="6" rx="2" fill="#475569" />
-      <rect x="84" y="33" width="8" height="6" rx="2" fill="#475569" />
-      <rect
-        x="96"
-        y="34"
-        width="6"
-        height="4"
-        rx="1"
-        fill="#f59e0b"
-        opacity="0.7"
-      />
-
-      <rect
-        x="10"
-        y="48"
-        width="100"
-        height="16"
-        rx="4"
-        fill="#1e293b"
-        stroke="#334155"
-        strokeWidth="1"
-      />
-      <circle cx="20" cy="56" r="3" fill="#6db33f" />
-      <rect x="28" y="53" width="40" height="6" rx="3" fill="#334155" />
-      <rect x="72" y="53" width="8" height="6" rx="2" fill="#475569" />
-      <rect x="84" y="53" width="8" height="6" rx="2" fill="#475569" />
-      <rect
-        x="96"
-        y="54"
-        width="6"
-        height="4"
-        rx="1"
-        fill="#6db33f"
-        opacity="0.7"
-      />
-
-      {/* Connection lines */}
-      <line
-        x1="60"
-        y1="24"
-        x2="60"
-        y2="28"
-        stroke="#334155"
-        strokeWidth="1.5"
-        strokeDasharray="2 1"
-      />
-      <line
-        x1="60"
-        y1="44"
-        x2="60"
-        y2="48"
-        stroke="#334155"
-        strokeWidth="1.5"
-        strokeDasharray="2 1"
-      />
-
-      {/* Node.js badge */}
-      <rect x="10" y="68" width="28" height="8" rx="4" fill="#68a06322" />
-      <text
-        x="14"
-        y="74"
-        fontSize="5"
-        fill="#68a063"
-        fontFamily="monospace"
-        fontWeight="bold"
-      >
-        Node.js
-      </text>
-      {/* Spring badge */}
-      <rect x="42" y="68" width="36" height="8" rx="4" fill="#6db33f22" />
-      <text
-        x="46"
-        y="74"
-        fontSize="5"
-        fill="#6db33f"
-        fontFamily="monospace"
-        fontWeight="bold"
-      >
-        Spring Boot
-      </text>
-    </svg>
-  );
-}
-
-function DatabaseIllustration() {
-  return (
-    <svg
-      viewBox="0 0 120 80"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-full"
-    >
-      {/* MongoDB cylinder */}
-      <ellipse cx="35" cy="16" rx="18" ry="6" fill="#47a248" />
-      <rect x="17" y="16" width="36" height="28" fill="#2d6a2e" />
-      <ellipse cx="35" cy="44" rx="18" ry="6" fill="#47a248" />
-      <ellipse cx="35" cy="16" rx="18" ry="6" fill="#5cba5c" />
-      {/* MongoDB shine */}
-      <ellipse cx="28" cy="13" rx="5" ry="2" fill="white" opacity="0.15" />
-      {/* MongoDB label */}
-      <text
-        x="22"
-        y="32"
-        fontSize="5.5"
-        fill="white"
-        fontFamily="monospace"
-        fontWeight="bold"
-      >
-        Mongo
-      </text>
-
-      {/* MySQL cylinder */}
-      <ellipse cx="85" cy="16" rx="18" ry="6" fill="#4479a1" />
-      <rect x="67" y="16" width="36" height="28" fill="#2a4d6e" />
-      <ellipse cx="85" cy="44" rx="18" ry="6" fill="#4479a1" />
-      <ellipse cx="85" cy="16" rx="18" ry="6" fill="#5a8fc0" />
-      {/* MySQL shine */}
-      <ellipse cx="78" cy="13" rx="5" ry="2" fill="white" opacity="0.15" />
-      {/* MySQL label */}
-      <text
-        x="74"
-        y="32"
-        fontSize="5.5"
-        fill="white"
-        fontFamily="monospace"
-        fontWeight="bold"
-      >
-        MySQL
-      </text>
-
-      {/* Connection arrow */}
-      <line
-        x1="53"
-        y1="30"
-        x2="67"
-        y2="30"
-        stroke="#64748b"
-        strokeWidth="1.5"
-      />
-      <polygon points="65,27 69,30 65,33" fill="#64748b" />
-
-      {/* Tools row */}
-      <rect
-        x="8"
-        y="56"
-        width="24"
-        height="16"
-        rx="4"
-        fill="#010101"
-        stroke="#333"
-        strokeWidth="0.5"
-      />
-      <text x="12" y="66" fontSize="5" fill="#888" fontFamily="monospace">
-        Socket
-      </text>
-      <text x="14" y="72" fontSize="4.5" fill="#888" fontFamily="monospace">
-        .io
-      </text>
-
-      <rect
-        x="36"
-        y="56"
-        width="22"
-        height="16"
-        rx="4"
-        fill="#181717"
-        stroke="#333"
-        strokeWidth="0.5"
-      />
-      <text x="39" y="67" fontSize="5" fill="#6e7681" fontFamily="monospace">
-        GitHub
-      </text>
-
-      <rect
-        x="62"
-        y="56"
-        width="18"
-        height="16"
-        rx="4"
-        fill="#000000"
-        stroke="#333"
-        strokeWidth="0.5"
-      />
-      <text x="65" y="67" fontSize="5" fill="#e535ab" fontFamily="monospace">
-        JWT
-      </text>
-
-      <rect
-        x="84"
-        y="56"
-        width="28"
-        height="16"
-        rx="4"
-        fill="#0f1b2d"
-        stroke="#333"
-        strokeWidth="0.5"
-      />
-      <text x="86" y="67" fontSize="5" fill="#f05032" fontFamily="monospace">
-        Git
-      </text>
-    </svg>
-  );
-}
-
-function MobileIllustration() {
-  return (
-    <svg
-      viewBox="0 0 120 80"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-full"
-    >
-      {/* Phone frame */}
-      <rect
-        x="35"
-        y="4"
-        width="50"
-        height="72"
-        rx="10"
-        fill="#1e293b"
-        stroke="#334155"
-        strokeWidth="1.5"
-      />
-      {/* Screen */}
-      <rect x="39" y="12" width="42" height="56" rx="4" fill="#0f172a" />
-      {/* Notch */}
-      <rect x="50" y="6" width="20" height="5" rx="2.5" fill="#0f172a" />
-      {/* Flutter header */}
-      <rect x="39" y="12" width="42" height="14" rx="4" fill="#02569b" />
-      <rect x="39" y="18" width="42" height="8" fill="#02569b" />
-      <text
-        x="45"
-        y="21"
-        fontSize="6"
-        fill="white"
-        fontFamily="monospace"
-        fontWeight="bold"
-      >
-        Flutter App
-      </text>
-      {/* App content */}
-      <rect x="43" y="30" width="34" height="8" rx="3" fill="#1e293b" />
-      <rect x="46" y="33" width="14" height="2.5" rx="1.5" fill="#54c5f8" />
-      <rect x="46" y="37" width="20" height="2" rx="1" fill="#334155" />
-      <rect x="43" y="42" width="16" height="16" rx="3" fill="#1e293b" />
-      <rect x="62" y="42" width="15" height="16" rx="3" fill="#1e293b" />
-      <text x="46" y="52" fontSize="8">
-        📱
-      </text>
-      <text x="64" y="52" fontSize="8">
-        ⚡
-      </text>
-      <rect x="43" y="62" width="34" height="4" rx="2" fill="#02569b" />
-      <text x="50" y="65.5" fontSize="4.5" fill="white" fontFamily="monospace">
-        Cross Platform
-      </text>
-      {/* Side buttons */}
-      <rect x="33" y="20" width="3" height="8" rx="1.5" fill="#334155" />
-      <rect x="33" y="30" width="3" height="8" rx="1.5" fill="#334155" />
-      <rect x="84" y="22" width="3" height="12" rx="1.5" fill="#334155" />
-      {/* Dart badge */}
-      <rect x="8" y="30" width="22" height="10" rx="5" fill="#0175c222" />
-      <text
-        x="11"
-        y="37"
-        fontSize="5.5"
-        fill="#0175c2"
-        fontFamily="monospace"
-        fontWeight="bold"
-      >
-        Dart
-      </text>
-      {/* Flutter badge */}
-      <rect x="90" y="30" width="24" height="10" rx="5" fill="#02569b22" />
-      <text
-        x="93"
-        y="37"
-        fontSize="5.5"
-        fill="#54c5f8"
-        fontFamily="monospace"
-        fontWeight="bold"
-      >
-        Flutter
-      </text>
-    </svg>
-  );
-}
-
-function ToolsIllustration() {
-  return (
-    <svg
-      viewBox="0 0 120 80"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-full"
-    >
-      <circle cx="30" cy="30" r="16" fill="#24292e" />
-      <circle cx="30" cy="26" r="8" fill="#f0f6fc" />
-      <circle cx="26" cy="24" r="2" fill="#24292e" />
-      <circle cx="34" cy="24" r="2" fill="#24292e" />
-      <path
-        d="M26 30 Q30 34 34 30"
-        stroke="#24292e"
-        strokeWidth="1.5"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <circle cx="14" cy="54" r="4" fill="#6e7681" />
-      <circle cx="30" cy="54" r="4" fill="#6e7681" />
-      <circle cx="46" cy="54" r="4" fill="#22c55e" />
-      <line
-        x1="14"
-        y1="50"
-        x2="14"
-        y2="46"
-        stroke="#6e7681"
-        strokeWidth="1.5"
-      />
-      <line
-        x1="30"
-        y1="50"
-        x2="30"
-        y2="46"
-        stroke="#6e7681"
-        strokeWidth="1.5"
-      />
-      <line
-        x1="46"
-        y1="50"
-        x2="30"
-        y2="46"
-        stroke="#6e7681"
-        strokeWidth="1.5"
-        strokeDasharray="3 2"
-      />
-      <line
-        x1="14"
-        y1="46"
-        x2="30"
-        y2="46"
-        stroke="#6e7681"
-        strokeWidth="1.5"
-      />
-      <circle cx="85" cy="30" r="18" fill="#1a1a1a" />
-      <circle
-        cx="85"
-        cy="30"
-        r="10"
-        fill="#1a1a1a"
-        stroke="#888"
-        strokeWidth="1.5"
-      />
-      <path d="M82 23 L78 30 L84 30 L81 38 L88 28 L82 28 Z" fill="#888" />
-      <circle cx="65" cy="55" r="3.5" fill="#888" />
-      <circle cx="80" cy="65" r="3.5" fill="#888" />
-      <circle cx="95" cy="55" r="3.5" fill="#888" />
-      <circle cx="107" cy="65" r="3.5" fill="#888" />
-      <line x1="65" y1="55" x2="80" y2="65" stroke="#444" strokeWidth="1" />
-      <line x1="80" y1="65" x2="95" y2="55" stroke="#444" strokeWidth="1" />
-      <line x1="95" y1="55" x2="107" y2="65" stroke="#444" strokeWidth="1" />
-    </svg>
-  );
-}
-
-/* ─── SKILL CATEGORY META ────────────────────────────────────── */
-
-const CATEGORY_META = {
-  Frontend: {
-    gradient: "from-[#0ea5e9] to-[#6366f1]",
-    accent: "#61dafb",
-    accentBg: "bg-blue-50 dark:bg-blue-950/50",
-    accentBorder: "border-blue-200 dark:border-blue-800",
-    Illustration: FrontendIllustration,
-    label: "UI & Interaction",
-    desc: "Crafting responsive, pixel-perfect interfaces with modern frameworks and styling tools.",
-  },
-  Backend: {
-    gradient: "from-[#6db33f] to-[#f89820]",
-    accent: "#6db33f",
-    accentBg: "bg-green-50 dark:bg-green-950/50",
-    accentBorder: "border-green-200 dark:border-green-800",
-    Illustration: BackendIllustration,
-    label: "Server & Logic",
-    desc: "Building scalable APIs, auth systems, and business logic with Node.js, Spring Boot & more.",
-  },
-  "Database & Tools": {
-    gradient: "from-[#47a248] to-[#4479a1]",
-    accent: "#47a248",
-    accentBg: "bg-emerald-50 dark:bg-emerald-950/50",
-    accentBorder: "border-emerald-200 dark:border-emerald-800",
-    Illustration: ToolsIllustration,
-    label: "Data & DevTools",
-    desc: "Designing schemas, optimizing queries, and managing real-time connections & version control.",
-  },
-  Mobile: {
-    gradient: "from-[#02569b] to-[#54c5f8]",
-    accent: "#02569b",
-    accentBg: "bg-sky-50 dark:bg-sky-950/50",
-    accentBorder: "border-sky-200 dark:border-sky-800",
-    Illustration: MobileIllustration,
-    label: "Cross-platform Apps",
-    desc: "Building Android & iOS apps from a single Dart codebase with smooth native performance.",
-  },
-};
-
-/* ─── HOOKS ──────────────────────────────────────────────────── */
-
-function useTyping(texts, speed = 80, pause = 1800) {
-  const [display, setDisplay] = useState("");
-  const [idx, setIdx] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-  useEffect(() => {
-    const current = texts[idx];
-    const timeout = setTimeout(
-      () => {
-        if (!deleting) {
-          setDisplay(current.slice(0, display.length + 1));
-          if (display.length + 1 === current.length)
-            setTimeout(() => setDeleting(true), pause);
-        } else {
-          setDisplay(current.slice(0, display.length - 1));
-          if (display.length === 0) {
-            setDeleting(false);
-            setIdx((i) => (i + 1) % texts.length);
-          }
-        }
-      },
-      deleting ? speed / 2 : speed,
-    );
-    return () => clearTimeout(timeout);
-  }, [display, deleting, idx, texts, speed, pause]);
-  return display;
-}
-
-function useScrollSpy(ids) {
-  const [active, setActive] = useState(ids[0]);
-  useEffect(() => {
-    const handler = () => {
-      let current = ids[0];
-      for (const id of ids) {
-        const el = document.getElementById(id.toLowerCase());
-        if (el && window.scrollY >= el.offsetTop - 130) current = id;
-      }
-      setActive(current);
-    };
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, [ids]);
-  return active;
-}
-
-function useCountUp(target, duration = 1500) {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        obs.disconnect();
-        let start = 0;
-        const step = target / (duration / 16);
-        const timer = setInterval(() => {
-          start += step;
-          if (start >= target) {
-            setCount(target);
-            clearInterval(timer);
-          } else setCount(Math.floor(start));
-        }, 16);
-      },
-      { threshold: 0.3 },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [target, duration]);
-  return [count, ref];
-}
-
-function useFadeIn() {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.08 },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-  return [ref, visible];
-}
-
-/* ─── SMALL COMPONENTS ───────────────────────────────────────── */
-
-function FadeIn({ children, delay = 0, className = "" }) {
-  const [ref, visible] = useFadeIn();
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(28px)",
-        transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-function useScrollProgress(ref) {
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
-    function onScroll() {
-      const el = ref.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const total = rect.height || 1;
-      const raw = (vh * 0.8 - rect.top) / total;
-      setProgress(Math.min(1, Math.max(0, raw)));
-    }
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [ref]);
-  return progress;
-}
-function StatusBadge({ status }) {
-  const map = {
-    Live: "bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300",
-    Completed:
-      "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300",
-    "In Progress":
-      "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/50 dark:text-yellow-300",
-  };
-  return (
-    <span
-      className={`text-xs font-semibold px-3 py-1 rounded-full ${map[status] || map["Completed"]}`}
-    >
-      {status}
-    </span>
-  );
-}
-function TimelineCard({ item, align }) {
-  return (
-    <div className="relative bg-gray-50 dark:bg-gray-800 rounded-2xl p-5 pt-6 border border-gray-100 dark:border-gray-700 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden">
-      <div
-        className="absolute top-0 left-0 right-0 h-1"
-        style={{ background: item.color }}
-      />
-      <div
-        className={`flex items-center gap-2 mb-1 ${align === "right" ? "md:justify-end" : ""}`}
-      >
-        <span className="text-base">{item.icon}</span>
-        <time
-          className="text-xs font-bold px-2 py-0.5 rounded-full text-white"
-          style={{ background: item.color }}
-        >
-          {item.year}
-        </time>
-        {item.current && (
-          <span className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
-            Now
-          </span>
-        )}
-      </div>
-      <h3 className="font-bold text-gray-900 dark:text-white text-sm">
-        {item.title}
-      </h3>
-      <p className="text-xs text-gray-400 mb-2">{item.sub}</p>
-      <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-        {item.desc}
-      </p>
-    </div>
-  );
-}
-function StatCard({ value, suffix = "", label, color }) {
-  const [count, ref] = useCountUp(value);
-  return (
-    <div
-      ref={ref}
-      className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700 text-center hover:shadow-md hover:-translate-y-0.5 transition-all"
-    >
-      <div className="text-3xl font-bold mb-1" style={{ color }}>
-        {count.toLocaleString()}
-        {suffix}
-      </div>
-      <div className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">
-        {label}
-      </div>
+    <div className="links">
+      {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer">Live site</a>}
+      <a href={p.github} target="_blank" rel="noopener noreferrer">Source code</a>
     </div>
   );
 }
 
-function SafeImg({ src, alt, fallbackText, fallbackLink }) {
-  const [broken, setBroken] = useState(false);
-  return broken ? (
-    <div className="w-full py-8 text-center text-sm text-gray-400 dark:text-gray-500">
-      {fallbackText}{" "}
-      {fallbackLink && (
-        <a
-          href={fallbackLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-blue-500 hover:underline ml-1"
-        >
-          View on GitHub →
-        </a>
-      )}
-    </div>
-  ) : (
-    <img
-      src={src}
-      alt={alt}
-      className="w-full"
-      onError={() => setBroken(true)}
-    />
+/* A small taste of the featured project: split an amount to the exact paisa */
+function SplitDemo() {
+  const [amount, setAmount] = useState("2400");
+  const [people, setPeople] = useState(3);
+  const paise = Math.round(Math.max(0, Number(amount) || 0) * 100);
+  const shares = Array.from(
+    { length: people },
+    (_, i) => (Math.floor(paise / people) + (i < paise % people ? 1 : 0)) / 100,
   );
-}
-
-function SectionTitle({ title, subtitle }) {
   return (
-    <FadeIn className="mb-10">
-      <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-        {title}
-      </h2>
-      {subtitle && <p className="text-gray-400 text-sm mt-1">{subtitle}</p>}
-      <div className="mt-3 h-1 w-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full" />
-    </FadeIn>
-  );
-}
-
-/* ─── CUSTOM CURSOR ──────────────────────────────────────────── */
-function CustomCursor() {
-  const dotRef = useRef(null);
-  const ringRef = useRef(null);
-  const pos = useRef({ x: 0, y: 0 });
-  const ring = useRef({ x: 0, y: 0 });
-  useEffect(() => {
-    const move = (e) => {
-      pos.current = { x: e.clientX, y: e.clientY };
-    };
-    window.addEventListener("mousemove", move);
-    let raf;
-    const animate = () => {
-      ring.current.x += (pos.current.x - ring.current.x) * 0.15;
-      ring.current.y += (pos.current.y - ring.current.y) * 0.15;
-      if (dotRef.current) {
-        dotRef.current.style.left = pos.current.x + "px";
-        dotRef.current.style.top = pos.current.y + "px";
-      }
-      if (ringRef.current) {
-        ringRef.current.style.left = ring.current.x + "px";
-        ringRef.current.style.top = ring.current.y + "px";
-      }
-      raf = requestAnimationFrame(animate);
-    };
-    raf = requestAnimationFrame(animate);
-    return () => {
-      window.removeEventListener("mousemove", move);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-  return (
-    <>
-      <div
-        ref={dotRef}
-        className="fixed pointer-events-none z-[9999] hidden md:block"
-        style={{
-          width: 8,
-          height: 8,
-          borderRadius: "50%",
-          background: "#3b82f6",
-          transform: "translate(-50%,-50%)",
-          transition: "background .2s",
-        }}
-      />
-      <div
-        ref={ringRef}
-        className="fixed pointer-events-none z-[9998] hidden md:block"
-        style={{
-          width: 32,
-          height: 32,
-          borderRadius: "50%",
-          border: "1.5px solid #3b82f655",
-          transform: "translate(-50%,-50%)",
-        }}
-      />
-    </>
-  );
-}
-
-/* ─── MARQUEE ────────────────────────────────────────────────── */
-function Marquee({ items }) {
-  const doubled = [...items, ...items];
-  return (
-    <div className="overflow-hidden bg-blue-600 dark:bg-blue-700 py-3 select-none">
-      <div
-        className="flex whitespace-nowrap"
-        style={{ animation: "marquee 30s linear infinite" }}
-      >
-        {doubled.map((item, i) => (
-          <span
-            key={i}
-            className="mx-8 text-sm font-medium text-white/90 flex-shrink-0"
-          >
-            {item}
-          </span>
-        ))}
-      </div>
-      <style>{`@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }`}</style>
-    </div>
-  );
-}
-
-/* ─── SKILL PILL ─────────────────────────────────────────────── */
-function SkillPill({ skill }) {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl cursor-default select-none transition-all duration-200"
-      style={{
-        background: hovered ? skill.color + "25" : skill.color + "12",
-        border: `1.5px solid ${hovered ? skill.color + "90" : skill.color + "40"}`,
-        transform: hovered ? "translateY(-3px)" : "none",
-        boxShadow: hovered ? `0 6px 20px ${skill.color}35` : "none",
-      }}
-    >
-      <span
-        style={{
-          color: skill.color,
-          fontSize: "1.1rem",
-          display: "inline-block",
-          transform: hovered ? "scale(1.25) rotate(-8deg)" : "scale(1)",
-          filter: hovered ? `drop-shadow(0 0 6px ${skill.color}80)` : "none",
-          transition: "all 0.2s ease",
-        }}
-      >
-        {skill.icon}
-      </span>
-      <span
-        className="text-sm font-semibold whitespace-nowrap"
-        style={{
-          color: hovered ? skill.color : "inherit",
-        }}
-      >
-        {skill.name}
-      </span>
-    </div>
-  );
-}
-
-/* ─── SKILL CATEGORY CARD ────────────────────────────────────── */
-function CategoryCard({ group, index }) {
-  const meta = CATEGORY_META[group.cat];
-  const { Illustration } = meta;
-  return (
-    <FadeIn delay={index * 0.1}>
-      <div
-        className={`rounded-2xl border ${meta.accentBorder} ${meta.accentBg} overflow-hidden`}
-      >
-        <div className="flex items-stretch">
-          <div
-            className="flex-shrink-0 w-32 sm:w-40 relative overflow-hidden"
-            style={{ background: "linear-gradient(135deg, #0f172a, #1e293b)" }}
-          >
-            <div
-              className={`absolute inset-0 opacity-10 bg-gradient-to-br ${meta.gradient}`}
-            />
-            <div
-              className="relative z-10 p-2 w-full h-full flex items-center justify-center"
-              style={{ minHeight: 90 }}
-            >
-              <Illustration />
-            </div>
-          </div>
-          <div className="flex-1 p-5 flex flex-col justify-center">
-            <div className="flex items-center gap-2 mb-1">
-              <div
-                className="h-2 w-2 rounded-full"
-                style={{ background: meta.accent }}
-              />
-              <span
-                className="text-[11px] font-bold uppercase tracking-widest"
-                style={{ color: meta.accent }}
-              >
-                {group.cat}
-              </span>
-            </div>
-            <h3 className="text-base font-bold text-gray-900 dark:text-white leading-tight mb-1">
-              {meta.label}
-            </h3>
-            <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed max-w-md">
-              {meta.desc}
-            </p>
-          </div>
+    <div className="split">
+      <h3>Try an equal split</h3>
+      <label>
+        Bill amount (₹)
+        <input type="number" min="0" value={amount} onChange={(e) => setAmount(e.target.value)} />
+      </label>
+      <label>
+        People: {people}
+        <input type="range" min="2" max="6" value={people} onChange={(e) => setPeople(Number(e.target.value))} />
+      </label>
+      {shares.map((v, i) => (
+        <div className="share" key={i}>
+          <span>Person {i + 1}</span>
+          <strong>₹{v.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
         </div>
-        <div
-          className={`h-px mx-5 bg-gradient-to-r ${meta.gradient} opacity-20`}
-        />
-        <div className="p-5 pt-4 flex flex-wrap gap-3">
-          {group.items.map((skill) => (
-            <SkillPill key={skill.name} skill={skill} />
-          ))}
-        </div>
-      </div>
-    </FadeIn>
+      ))}
+    </div>
   );
 }
 
-/* ─── CERTIFICATE CARD (NEW DESIGN) ─────────────────────────── */
-function CertCard({ cert, index }) {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <FadeIn delay={(index % 3) * 0.08} className="h-full">
-      <a
-        href={cert.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        className="group relative flex flex-col bg-white dark:bg-gray-800 rounded-2xl border overflow-hidden transition-all duration-300 h-full"
-        style={{
-          borderColor: hovered ? cert.color + "80" : undefined,
-          boxShadow: hovered ? `0 8px 30px ${cert.color}20` : "none",
-          transform: hovered ? "translateY(-4px)" : "none",
-        }}
-      >
-        {/* Top accent bar */}
-        <div className="h-1 w-full" style={{ background: cert.color }} />
-
-        {/* Card body */}
-        <div className="p-5 flex flex-col flex-1">
-          {/* Icon + badge row */}
-          <div className="flex items-start justify-between mb-4">
-            <div
-              className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 transition-transform duration-200"
-              style={{
-                background: cert.color + "18",
-                color: cert.color,
-                transform: hovered ? "scale(1.1) rotate(-5deg)" : "scale(1)",
-              }}
-            >
-              {cert.icon}
-            </div>
-            <span
-              className="text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 text-gray-700 dark:text-gray-200"
-              style={{ background: cert.color + "25" }}
-            >
-              <FaCheckCircle size={8} />
-              {cert.badge}
-            </span>
-          </div>
-
-          {/* Cert name */}
-          <h3 className="text-sm font-bold text-gray-900 dark:text-white leading-snug mb-3 flex-1">
-            {cert.name}
-          </h3>
-
-          {/* Platform row */}
-          <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700">
-            <div className="flex items-center gap-1.5">
-              <span style={{ color: cert.platformColor, fontSize: 13 }}>
-                {cert.platformIcon}
-              </span>
-              <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-                {cert.platform}
-              </span>
-            </div>
-            <div
-              className="flex items-center gap-1 text-xs font-medium transition-colors duration-200"
-              style={{ color: hovered ? "#2563eb" : "#94a3b8" }}
-            >
-              View <FaExternalLinkAlt size={8} />
-            </div>
-          </div>
-        </div>
-      </a>
-    </FadeIn>
-  );
-}
-
-/* ─── MAIN APP ───────────────────────────────────────────────── */
 export default function App() {
-  const [darkMode, setDarkMode] = useState(false);
-  const [showModal, setShowModal] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [certFilter, setCertFilter] = useState("All");
-  const [showAllCerts, setShowAllCerts] = useState(false);
-  const filteredCerts =
-    certFilter === "All"
-      ? CERTS
-      : CERTS.filter((c) => c.platform === certFilter);
-  const visibleCerts = showAllCerts ? filteredCerts : filteredCerts.slice(0, 9);
-  const activeSection = useScrollSpy(NAV_LINKS);
-  const timelineTrackRef = useRef(null);
-  const timelineProgress = useScrollProgress(timelineTrackRef);
-  const typedText = useTyping(TYPING_TEXTS);
+  const [dark, setDark] = useState(false);
+  const [allProjects, setAllProjects] = useState(false);
+  const [filter, setFilter] = useState("Kaggle");
+  const [status, setStatus] = useState("");
+  const [first, ...rest] = PROJECTS;
+  const projects = allProjects ? rest : rest.slice(0, 3);
+  const certs = filter === "All" ? CERTS : CERTS.filter((c) => c.platform === filter);
 
-  const scrollTo = (id) => {
-    document
-      .getElementById(id.toLowerCase())
-      ?.scrollIntoView({ behavior: "smooth" });
-    setMenuOpen(false);
-  };
-
-  const handleSubmit = async (e) => {
+  const send = async (e) => {
     e.preventDefault();
-    setSending(true);
-    const formData = new FormData(e.target);
-    formData.append("access_key", "9b19d9ea-91a4-4a42-93b5-e81cf6bcf09e");
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData,
-    });
-    const data = await res.json();
-    setSending(false);
-    if (data.success) {
-      setSent(true);
-      e.target.reset();
-      setTimeout(() => {
-        setSent(false);
-        setShowModal(false);
-      }, 2500);
+    const form = e.target;
+    setStatus("Sending…");
+    const body = new FormData(form);
+    body.append("access_key", "9b19d9ea-91a4-4a42-93b5-e81cf6bcf09e");
+    body.append("subject", "New portfolio contact message");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body });
+      const data = await res.json();
+      if (!data.success) throw new Error();
+      form.reset();
+      setStatus("Message sent.");
+    } catch {
+      setStatus("Message not sent. Please email rakshitsoni@gmail.com instead.");
     }
   };
 
   return (
-    <div className={darkMode ? "dark" : ""}>
-      <CustomCursor />
-      <main className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-200 transition-colors duration-300">
-        {/* ── NAVBAR ── */}
-        <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
-          <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
-            <span className="font-black text-blue-600 dark:text-blue-400 text-xl tracking-tight">
-              RS.
-            </span>
-            <div className="hidden lg:flex items-center gap-1">
-              {NAV_LINKS.map((link) => (
-                <button
-                  key={link}
-                  onClick={() => scrollTo(link)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                    activeSection === link
-                      ? "bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400"
-                      : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
-                  }`}
-                >
-                  {link}
-                </button>
-              ))}
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setDarkMode(!darkMode)}
-                aria-label="Toggle dark mode"
-                className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition"
-              >
-                {darkMode ? <FaSun size={13} /> : <FaMoon size={13} />}
-              </button>
-              <button
-                className="hidden md:inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-full transition"
-                onClick={() => setShowModal(true)}
-              >
-                <FaEnvelope size={10} /> Hire Me
-              </button>
-              <button
-                aria-label="Toggle menu"
-                className="lg:hidden p-2 rounded-full bg-gray-100 dark:bg-gray-800"
-                onClick={() => setMenuOpen(!menuOpen)}
-              >
-                {menuOpen ? <FaTimes size={13} /> : <FaBars size={13} />}
-              </button>
-            </div>
-          </div>
-          {menuOpen && (
-            <div className="lg:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 px-4 py-3 flex flex-col gap-1">
-              {NAV_LINKS.map((link) => (
-                <button
-                  key={link}
-                  onClick={() => scrollTo(link)}
-                  className="text-left px-3 py-2 rounded-lg text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
-                >
-                  {link}
-                </button>
-              ))}
-            </div>
-          )}
-        </nav>
-
-        {/* ── HERO ── */}
-        <section className="pt-14 min-h-screen flex items-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-900 dark:to-blue-950" />
-          <div className="absolute top-24 right-10 w-72 h-72 bg-blue-400/10 dark:bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
-          <div
-            className="absolute bottom-20 left-10 w-64 h-64 bg-purple-400/10 dark:bg-purple-500/10 rounded-full blur-3xl animate-pulse"
-            style={{ animationDelay: "1s" }}
-          />
-          <div className="relative max-w-6xl mx-auto px-4 py-20 md:py-28 flex flex-col md:flex-row items-center gap-12 w-full">
-            <div className="flex-1 text-center md:text-left">
-              <FadeIn>
-                <div className="inline-flex items-center gap-2 bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 text-xs font-semibold px-3 py-1.5 rounded-full mb-5 border border-blue-100 dark:border-blue-800">
-                  <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                  Open to Work — Ahmedabad · Remote · Immediate Joining
-                </div>
-              </FadeIn>
-              <FadeIn delay={0.1}>
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 dark:text-white leading-tight mb-3">
-                  Rakshit R
-                  <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
-                    Soni
-                  </span>
-                </h1>
-              </FadeIn>
-              <FadeIn delay={0.2}>
-                <div className="h-10 mb-4">
-                  <p className="text-xl md:text-2xl text-blue-600 dark:text-blue-400 font-semibold">
-                    {typedText}
-                    <span className="animate-pulse">|</span>
-                  </p>
-                </div>
-              </FadeIn>
-              <FadeIn delay={0.3}>
-                <p className="text-base text-gray-500 dark:text-gray-400 mb-8 max-w-lg leading-relaxed">
-                  I build real-world web & mobile apps using{" "}
-                  <strong className="text-gray-700 dark:text-gray-300">
-                    MERN, Java Spring Boot & Flutter
-                  </strong>
-                  . 8+ projects shipped. 357+ LeetCode problems solved. BCA
-                  graduate, MCA pursuing.
-                </p>
-              </FadeIn>
-              <FadeIn delay={0.4}>
-                <div className="flex flex-wrap gap-3 justify-center md:justify-start mb-6">
-                  <a
-                    href="https://hackerrank-resume.s3.us-east-1.amazonaws.com/uploads/22674395/MjI2NzQzOTU=.pdf"
-                    download
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white rounded-full shadow font-medium text-sm transition"
-                  >
-                    <FaDownload size={11} /> Resume
-                  </a>
-                  <button
-                    onClick={() => setShowModal(true)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 active:scale-95 text-gray-700 dark:text-gray-300 rounded-full font-medium text-sm transition"
-                  >
-                    <FaEnvelope size={11} /> Contact Me
-                  </button>
-                  <button
-                    onClick={() => scrollTo("Projects")}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-blue-200 dark:border-blue-800 hover:bg-blue-50 dark:hover:bg-blue-900/30 active:scale-95 text-blue-600 dark:text-blue-400 rounded-full font-medium text-sm transition"
-                  >
-                    <FaRocket size={11} /> View Projects
-                  </button>
-                </div>
-              </FadeIn>
-              <FadeIn delay={0.5}>
-                <div className="flex gap-4 justify-center md:justify-start">
-                  {SOCIAL.map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={s.label}
-                      className="text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all hover:scale-110 text-xl"
-                    >
-                      {s.icon}
-                    </a>
-                  ))}
-                </div>
-              </FadeIn>
-            </div>
-            <FadeIn delay={0.2} className="flex-shrink-0">
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full blur-2xl opacity-25 scale-110" />
-                <img
-                  src="/Rakshit.webp"
-                  alt="Rakshit Soni"
-                  className="relative w-52 h-52 md:w-64 md:h-64 rounded-full object-cover shadow-2xl border-4 border-white dark:border-gray-800"
-                />
-                <div className="absolute -bottom-2 -right-2 bg-green-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />{" "}
-                  Available
-                </div>
-              </div>
-            </FadeIn>
-          </div>
-        </section>
-
-        {/* ── MARQUEE ── */}
-        <Marquee items={MARQUEE_ITEMS} />
-
-        {/* ── ABOUT ── */}
-        <section id="about" className="max-w-6xl mx-auto px-4 py-20">
-          <SectionTitle title="About Me" />
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <FadeIn className="space-y-4 text-gray-600 dark:text-gray-400 leading-7">
-              <p>
-                I'm a{" "}
-                <strong className="text-gray-900 dark:text-white">
-                  Full Stack Developer
-                </strong>{" "}
-                from Ahmedabad, India — currently pursuing MCA at GLS University
-                while building production-grade web applications.
-              </p>
-              <p>
-                My focus is on{" "}
-                <strong className="text-gray-900 dark:text-white">
-                  MERN stack, Java/Spring Boot
-                </strong>{" "}
-                backend systems, and real-time applications. I've shipped 8+
-                projects across e-commerce, healthcare, education, and fintech
-                domains.
-              </p>
-              <p>
-                I solve DSA problems daily on LeetCode —{" "}
-                <strong className="text-gray-900 dark:text-white">
-                  357+ problems, 1416 contest rating, 115-day streak
-                </strong>
-                . Consistent practice makes a better engineer.
-              </p>
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                {[
-                  { label: "Location", value: "Ahmedabad, India" },
-                  { label: "Email", value: "rakshitsoni@gmail.com" },
-                  { label: "Notice Period", value: "Immediate" },
-                  { label: "Languages", value: "English · Gujarati · Hindi" },
-                  { label: "Work Mode", value: "Remote / Hybrid / On-site" },
-                  { label: "Status", value: "🟢 Open to Work" },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="bg-gray-100 dark:bg-gray-800/80 rounded-xl p-3"
-                  >
-                    <div className="text-xs text-gray-400 uppercase tracking-wide mb-0.5">
-                      {item.label}
-                    </div>
-                    <div className="text-sm font-medium text-gray-800 dark:text-gray-200">
-                      {item.value}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </FadeIn>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                {
-                  num: 8,
-                  suffix: "+",
-                  label: "Projects Shipped",
-                  color: "#0ea5e9",
-                },
-                {
-                  num: 357,
-                  suffix: "+",
-                  label: "LeetCode Problems",
-                  color: "#f59e0b",
-                },
-                {
-                  num: 115,
-                  suffix: " days",
-                  label: "Max LeetCode Streak",
-                  color: "#22c55e",
-                },
-                {
-                  num: 1416,
-                  suffix: "",
-                  label: "Contest Rating",
-                  color: "#8b5cf6",
-                },
-                {
-                  num: 1009,
-                  suffix: "+",
-                  label: "GitHub Contributions",
-                  color: "#ec4899",
-                },
-                {
-                  num: 10,
-                  suffix: "+",
-                  label: "Technologies",
-                  color: "#f97316",
-                },
-              ].map((s) => (
-                <FadeIn key={s.label}>
-                  <StatCard
-                    value={s.num}
-                    suffix={s.suffix}
-                    label={s.label}
-                    color={s.color}
-                  />
-                </FadeIn>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── SKILLS ── */}
-        <section id="skills" className="bg-white dark:bg-gray-900 py-20">
-          <div className="max-w-6xl mx-auto px-4">
-            <FadeIn className="mb-10">
-              <div className="flex items-end gap-4 flex-wrap">
-                <div>
-                  <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                    Skills
-                  </h2>
-                  <p className="text-gray-400 text-sm mt-1">
-                    Technologies I use to build production-ready applications
-                  </p>
-                  <div className="mt-3 h-1 w-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full" />
-                </div>
-                <div className="ml-auto mb-1 flex items-center gap-1.5 text-xs font-semibold text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-800 px-3 py-1.5 rounded-full">
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                  {SKILLS.reduce((a, g) => a + g.items.length, 0)}+ Technologies
-                </div>
-              </div>
-            </FadeIn>
-            <div className="space-y-5">
-              {SKILLS.map((group, i) => (
-                <CategoryCard key={group.cat} group={group} index={i} />
-              ))}
-            </div>
-            <FadeIn delay={0.4} className="mt-8">
-              <div className="rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 p-px">
-                <div className="rounded-2xl bg-white dark:bg-gray-900 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-                  <div className="text-sm text-gray-500 dark:text-gray-400">
-                    Always learning · Currently exploring{" "}
-                    <span className="font-semibold text-blue-600 dark:text-blue-400">
-                      AI/ML integration with Spring Boot
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {[
-                      "MERN",
-                      "Spring Boot",
-                      "Flutter",
-                      "DSA",
-                      "AI/ML",
-                      "Docker",
-                    ].map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 font-medium border border-blue-100 dark:border-blue-800"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-          </div>
-        </section>
-
-        {/* ── SERVICES ── */}
-        <section id="services" className="max-w-6xl mx-auto px-4 py-20">
-          <SectionTitle
-            title="What I Can Do For You"
-            subtitle="Services I offer as a full stack developer"
-          />
-          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 list-none">
-            {SERVICES.map((s, i) => {
-              const tag = toComponentTag(s.title);
-              return (
-                <FadeIn key={s.title} delay={Math.min(i * 0.08, 0.32)}>
-                  <li className="group relative h-full">
-                    <div
-                      className="absolute inset-0 rounded-3xl opacity-0 blur-xl transition-all duration-500 group-hover:opacity-100"
-                      style={{ background: `${s.color}30` }}
-                    />
-
-                    <div className="relative overflow-hidden h-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl rounded-3xl p-6 border border-gray-200 dark:border-gray-800 hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl">
-                      {/* top gradient line */}
-                      <div
-                        className="absolute top-0 left-0 w-full h-1"
-                        style={{
-                          background: `linear-gradient(90deg, ${s.color}, transparent)`,
-                        }}
-                      />
-
-                      {/* number */}
-                      <div
-                        className="absolute top-5 right-5 text-4xl font-black opacity-10 group-hover:opacity-20 transition"
-                        style={{ color: s.color }}
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </div>
-
-                      {/* icon */}
-                      <div
-                        className="relative w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6"
-                        style={{
-                          background: `${s.color}15`,
-                          border: `1px solid ${s.color}40`,
-                          color: s.color,
-                        }}
-                      >
-                        {s.icon}
-                      </div>
-
-                      {/* tag */}
-                      <span
-                        className="inline-block text-xs font-bold mb-3"
-                        style={{ color: s.color }}
-                      >
-                        {`<${tag} />`}
-                      </span>
-
-                      {/* title */}
-                      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
-                        {s.title}
-                      </h3>
-
-                      {/* divider */}
-                      <div
-                        className="h-1 w-12 rounded-full mb-4 transition-all duration-500 group-hover:w-20"
-                        style={{ background: s.color }}
-                      />
-
-                      {/* desc */}
-                      <p className="text-sm text-gray-500 dark:text-gray-400 leading-7 mb-5">
-                        {s.desc}
-                      </p>
-
-                      {/* footer */}
-                      <div className="mt-auto flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
-                        <span className="text-xs text-gray-400">
-                          Professional Service
-                        </span>
-
-                        <div
-                          className="w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 group-hover:translate-x-1"
-                          style={{
-                            background: `${s.color}15`,
-                            color: s.color,
-                          }}
-                        >
-                          →
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                </FadeIn>
-              );
-            })}
-          </ul>
-
-          <FadeIn delay={0.3}>
-            <div className="relative mt-10 overflow-hidden bg-gradient-to-br from-blue-600 via-blue-600 to-purple-600 rounded-2xl p-8 text-center text-white">
-              <svg
-                className="absolute inset-0 w-full h-full opacity-[0.08]"
-                aria-hidden="true"
-              >
-                <pattern
-                  id="dots"
-                  width="18"
-                  height="18"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <circle cx="2" cy="2" r="1.4" fill="white" />
-                </pattern>
-                <rect width="100%" height="100%" fill="url(#dots)" />
-              </svg>
-              <div
-                className="absolute -top-16 -right-16 w-56 h-56 bg-white/10 rounded-full blur-3xl"
-                aria-hidden="true"
-              />
-
-              <div className="relative">
-                <div className="inline-flex items-center gap-2 bg-white/15 text-white text-xs font-semibold px-3 py-1.5 rounded-full mb-4">
-                  <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
-                  Currently accepting new projects
-                </div>
-                <h3 className="text-xl font-bold mb-2">
-                  Got a project in mind?
-                </h3>
-                <p className="text-blue-100 text-sm mb-5 max-w-md mx-auto">
-                  I'm available for full-time roles, internships, and freelance
-                  projects. Let's build something great together.
-                </p>
-                <button
-                  onClick={() => setShowModal(true)}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-white text-blue-600 rounded-full font-semibold text-sm hover:shadow-lg active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-600"
-                >
-                  <FaEnvelope size={12} /> Let's Talk
-                </button>
-              </div>
-            </div>
-          </FadeIn>
-        </section>
-        {/* ── PROJECTS ── */}
-        <section id="projects" className="bg-white dark:bg-gray-900 py-20">
-          <div className="max-w-6xl mx-auto px-4">
-            <SectionTitle
-              title="Projects"
-              subtitle={`${PROJECTS.length} real-world applications`}
-            />
-            <div className="grid md:grid-cols-2 gap-6">
-              {PROJECTS.map((p, i) => (
-                <FadeIn key={i} delay={(i % 2) * 0.1}>
-                  <div className="group bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
-                    {/* ── MOCK PREVIEW ── */}
-                    <div
-                      className="relative h-52 flex items-center justify-center overflow-hidden"
-                      style={{ background: p.color + "12" }}
-                    >
-                      {/* Floating tech icons background */}
-                      <div className="absolute inset-0 flex items-center justify-center gap-6 opacity-10 text-4xl select-none pointer-events-none">
-                        {p.tech.slice(0, 3).map((t, ti) => (
-                          <span
-                            key={ti}
-                            style={{ color: p.color, fontSize: "2.5rem" }}
-                          >
-                            {t === "React" || t === "React.js" ? (
-                              <FaReact />
-                            ) : t === "Node.js" ? (
-                              <FaNodeJs />
-                            ) : t === "MongoDB" ? (
-                              <SiMongodb />
-                            ) : t === "Java" || t === "Spring Boot" ? (
-                              <FaJava />
-                            ) : t === "MySQL" ? (
-                              <SiMysql />
-                            ) : t === "Flutter" ? (
-                              <SiFlutter />
-                            ) : t === "Python" ? (
-                              <FaPython />
-                            ) : t === "Redux" || t === "Redux Toolkit" ? (
-                              <SiRedux />
-                            ) : t === "Socket.io" ? (
-                              <SiSocketdotio />
-                            ) : t === "Django" ? (
-                              <SiDjango />
-                            ) : t === "PHP" ? (
-                              <FaPhp />
-                            ) : t === "HTML" ? (
-                              <FaHtml5 />
-                            ) : t === "Tailwind CSS" || t === "Tailwind" ? (
-                              <SiTailwindcss />
-                            ) : (
-                              <FaCode />
-                            )}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Mock browser window */}
-                      <div className="relative w-4/5 bg-white dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
-                        {/* Browser bar */}
-                        <div
-                          className="flex items-center gap-1.5 px-3 py-2 border-b border-gray-100 dark:border-gray-700"
-                          style={{ background: p.color }}
-                        >
-                          <div className="w-2 h-2 rounded-full bg-white opacity-60" />
-                          <div className="w-2 h-2 rounded-full bg-white opacity-60" />
-                          <div className="w-2 h-2 rounded-full bg-white opacity-60" />
-                          <div className="flex-1 h-4 rounded bg-white opacity-20 ml-2" />
-                        </div>
-                        {/* ── MOCK PREVIEW ── */}
-                        <div className="relative h-40 overflow-hidden rounded-t-2xl">
-                          <ProjectPreview type={p.preview} color={p.color} />
-                          <div className="absolute top-3 right-3">
-                            <StatusBadge status={p.status} />
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Featured star */}
-                      {i === 0 && (
-                        <div
-                          className="absolute top-3 left-3 flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full text-white"
-                          style={{ background: p.color }}
-                        >
-                          <FaStar size={9} /> New
-                        </div>
-                      )}
-                    </div>
-
-                    {/* ── CARD BODY ── */}
-                    <div className="p-5 flex flex-col flex-1">
-                      {/* Title row */}
-                      <div className="flex items-center gap-3 mb-2">
-                        <div
-                          className="w-9 h-9 rounded-xl flex items-center justify-center text-lg flex-shrink-0"
-                          style={{ background: p.color + "18" }}
-                        >
-                          {p.icon}
-                        </div>
-                        <div>
-                          <h3 className="text-sm font-bold text-gray-900 dark:text-white leading-snug">
-                            {p.title}
-                          </h3>
-                          <p className="text-xs text-gray-400 mt-0.5">
-                            {p.subtitle || p.tech.slice(0, 2).join(" · ")}
-                          </p>
-                        </div>
-                      </div>
-
-                      <p className="text-sm text-gray-500 dark:text-gray-400 leading-6 mb-3 flex-1">
-                        {p.desc}
-                      </p>
-
-                      {/* Tech tags */}
-                      <div className="flex flex-wrap gap-1.5 mb-4">
-                        {p.tech.map((t) => (
-                          <span
-                            key={t}
-                            className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-medium"
-                            style={{
-                              background: p.color + "15",
-                              color: p.color,
-                            }}
-                          >
-                            <span style={{ fontSize: "0.7rem" }}>
-                              {t === "React" || t === "React.js" ? (
-                                <FaReact />
-                              ) : t === "Node.js" ? (
-                                <FaNodeJs />
-                              ) : t === "MongoDB" ? (
-                                <SiMongodb />
-                              ) : t === "Java" || t === "Spring Boot" ? (
-                                <FaJava />
-                              ) : t === "MySQL" ? (
-                                <SiMysql />
-                              ) : t === "Flutter" ? (
-                                <SiFlutter />
-                              ) : t === "Python" ? (
-                                <FaPython />
-                              ) : t === "Redux" || t === "Redux Toolkit" ? (
-                                <SiRedux />
-                              ) : t === "Socket.io" ? (
-                                <SiSocketdotio />
-                              ) : t === "Django" ? (
-                                <SiDjango />
-                              ) : t === "PHP" ? (
-                                <FaPhp />
-                              ) : t === "HTML" ? (
-                                <FaHtml5 />
-                              ) : t === "Tailwind CSS" || t === "Tailwind" ? (
-                                <SiTailwindcss />
-                              ) : null}
-                            </span>
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Action buttons */}
-                      <div className="flex gap-2 pt-3 border-t border-gray-100 dark:border-gray-700">
-                        {p.github && (
-                          <a
-                            href={p.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition flex-1 justify-center"
-                          >
-                            <FaGithub size={12} /> Code
-                          </a>
-                        )}
-                        {p.live && (
-                          <a
-                            href={p.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs px-4 py-2 rounded-lg text-white transition hover:opacity-90 flex-1 justify-center"
-                            style={{ background: p.color }}
-                          >
-                            <FaExternalLinkAlt size={9} /> Live Demo
-                          </a>
-                        )}
-                        {!p.live && (
-                          <span className="inline-flex items-center gap-1.5 text-xs px-4 py-2 rounded-lg text-gray-400 border border-dashed border-gray-200 dark:border-gray-700 flex-1 justify-center">
-                            <FaRocket size={9} /> Deploy soon
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </FadeIn>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── STATS ── */}
-        <section id="stats" className="max-w-6xl mx-auto px-4 py-20">
-          <SectionTitle title="GitHub & LeetCode Stats" />
-          <FadeIn>
-            <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-4">
-              GitHub
-            </h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-              {[
-                {
-                  label: "Total Contributions",
-                  value: "1,009+",
-                  icon: "📦",
-                  color: "#0ea5e9",
-                },
-                {
-                  label: "Public Repos",
-                  value: "15+",
-                  icon: "💻",
-                  color: "#8b5cf6",
-                },
-                {
-                  label: "Current Streak",
-                  value: "8 days",
-                  icon: "🔥",
-                  color: "#ef4444",
-                },
-                {
-                  label: "Longest Streak",
-                  value: "13 days",
-                  icon: "⚡",
-                  color: "#f59e0b",
-                },
-              ].map((s) => (
-                <div
-                  key={s.label}
-                  className="bg-white dark:bg-gray-900 rounded-2xl p-5 border border-gray-100 dark:border-gray-800 text-center hover:shadow-md hover:-translate-y-0.5 transition-all"
-                >
-                  <div className="text-2xl mb-2">{s.icon}</div>
-                  <div
-                    className="text-xl font-bold mb-1"
-                    style={{ color: s.color }}
-                  >
-                    {s.value}
-                  </div>
-                  <div className="text-xs text-gray-400">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-4">
-              LeetCode
-            </h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-              {[
-                {
-                  label: "Problems Solved",
-                  value: "357+",
-                  icon: "🧠",
-                  color: "#ffa116",
-                },
-                {
-                  label: "Contest Rating",
-                  value: "1,416",
-                  icon: "⭐",
-                  color: "#22c55e",
-                },
-                {
-                  label: "Max Streak",
-                  value: "115 days",
-                  icon: "🔥",
-                  color: "#ef4444",
-                },
-                {
-                  label: "Submissions (1yr)",
-                  value: "426+",
-                  icon: "📈",
-                  color: "#06b6d4",
-                },
-              ].map((s) => (
-                <div
-                  key={s.label}
-                  className="bg-white dark:bg-gray-900 rounded-2xl p-5 border border-gray-100 dark:border-gray-800 text-center hover:shadow-md hover:-translate-y-0.5 transition-all"
-                >
-                  <div className="text-2xl mb-2">{s.icon}</div>
-                  <div
-                    className="text-xl font-bold mb-1"
-                    style={{ color: s.color }}
-                  >
-                    {s.value}
-                  </div>
-                  <div className="text-xs text-gray-400">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.15}>
-            <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-100 dark:border-gray-800 mb-8">
-              <div className="flex items-center justify-between mb-5">
-                <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-                  Problem Breakdown
-                </span>
-                <a
-                  href="https://leetcode.com/u/rakshitsoni1410"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-yellow-500 hover:underline flex items-center gap-1"
-                >
-                  View Profile <FaExternalLinkAlt size={8} />
-                </a>
-              </div>
-              <div className="grid grid-cols-3 gap-6 text-center">
-                {[
-                  { label: "Easy", value: 150, color: "#22c55e" },
-                  { label: "Medium", value: 170, color: "#f59e0b" },
-                  { label: "Hard", value: 37, color: "#ef4444" },
-                ].map((d) => (
-                  <div key={d.label}>
-                    <div
-                      className="text-2xl font-bold mb-1"
-                      style={{ color: d.color }}
-                    >
-                      {d.value}
-                    </div>
-                    <div className="text-xs text-gray-400 mb-2">{d.label}</div>
-                    <div className="h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
-                      <div
-                        className="h-full rounded-full"
-                        style={{
-                          width: `${(d.value / 357) * 100}%`,
-                          background: d.color,
-                          transition: "width 1s ease",
-                        }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.2}>
-            <div className="rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 mb-6">
-              <div className="p-3 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                  <FaGithub /> Contribution Activity
-                </span>
-                <a
-                  href="https://github.com/Rakshitsoni1410"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-blue-500 hover:underline"
-                >
-                  github.com/Rakshitsoni1410
-                </a>
-              </div>
-              <SafeImg
-                src="https://github-readme-activity-graph.vercel.app/graph?username=Rakshitsoni1410&theme=react-dark&hide_border=true&bg_color=1f2937"
-                alt="GitHub Activity"
-                fallbackText="📊 1,009+ contributions since May 2024"
-                fallbackLink="https://github.com/Rakshitsoni1410"
-              />
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.25}>
-            <div className="flex justify-center gap-4 flex-wrap">
-              {[
-                {
-                  label: "GitHub",
-                  icon: <FaGithub />,
-                  url: "https://github.com/Rakshitsoni1410",
-                  cls: "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300",
-                },
-                {
-                  label: "LeetCode",
-                  icon: "🧠",
-                  url: "https://leetcode.com/u/rakshitsoni1410",
-                  cls: "border-yellow-300 dark:border-yellow-800 text-yellow-600 dark:text-yellow-400",
-                },
-                {
-                  label: "HackerRank",
-                  icon: <FaHackerrank />,
-                  url: "https://www.hackerrank.com/profile/rakshitsoni544",
-                  cls: "border-green-300 dark:border-green-800 text-green-600 dark:text-green-400",
-                },
-              ].map((p) => (
-                <a
-                  key={p.label}
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-medium hover:shadow-md transition ${p.cls}`}
-                >
-                  {p.icon} {p.label}
-                </a>
-              ))}
-            </div>
-          </FadeIn>
-        </section>
-
-        {/* ── TIMELINE ── */}
-        <section id="timeline" className="bg-white dark:bg-gray-900 py-20">
-          <div className="max-w-6xl mx-auto px-4">
-            <SectionTitle
-              title="My Journey"
-              subtitle="From student to developer"
-            />
-            <div className="relative">
-              <div
-                ref={timelineTrackRef}
-                className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gray-200 dark:bg-gray-800 md:-translate-x-0.5 rounded-full overflow-hidden"
-              >
-                <div
-                  className="absolute top-0 left-0 right-0 bg-gradient-to-b from-blue-600 to-purple-600 transition-all duration-150 ease-out"
-                  style={{ height: `${timelineProgress * 100}%` }}
-                />
-              </div>
-              <div className="space-y-10">
-                {TIMELINE.map((item, i) => (
-                  <FadeIn key={i} delay={Math.min(i * 0.1, 0.5)}>
-                    <div
-                      className={`group relative flex flex-col md:flex-row gap-6 ${
-                        i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                      }`}
-                    >
-                      <div className="md:w-1/2 pl-12 md:pl-0 md:pr-10">
-                        {i % 2 === 0 ? (
-                          <TimelineCard item={item} align="right" />
-                        ) : (
-                          <div className="hidden md:block" />
-                        )}
-                      </div>
-                      <div className="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-5 w-8 h-8">
-                        {item.current && (
-                          <span
-                            className="absolute inset-0 rounded-full animate-ping opacity-40"
-                            style={{ background: item.color }}
-                          />
-                        )}
-                        <div
-                          className="relative w-8 h-8 rounded-full border-4 border-white dark:border-gray-900 flex items-center justify-center text-sm transition-transform duration-300 group-hover:scale-110"
-                          style={{
-                            background: item.color,
-                            boxShadow: `0 4px 6px -1px rgba(0,0,0,0.15), 0 0 0 4px ${item.color}26`,
-                          }}
-                        >
-                          {item.icon}
-                        </div>
-                      </div>
-                      <div className="md:w-1/2 pl-12 md:pl-10">
-                        {i % 2 !== 0 ? (
-                          <TimelineCard item={item} align="left" />
-                        ) : (
-                          <div className="hidden md:block" />
-                        )}
-                      </div>
-                    </div>
-                  </FadeIn>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── EDUCATION ── */}
-        <section id="education" className="max-w-6xl mx-auto px-4 py-20">
-          <SectionTitle title="Education" />
-          <div className="relative border-l-2 border-blue-200 dark:border-blue-900 ml-4 space-y-8">
-            {[
-              {
-                degree: "Master of Computer Applications (MCA)",
-                school: "GLS University, Ahmedabad",
-                period: "2025 – 2027",
-                status: "Pursuing",
-                color: "#8b5cf6",
-              },
-              {
-                degree: "Bachelor of Computer Applications (BCA)",
-                school: "Indus University, Ahmedabad",
-                period: "2022 – 2025",
-                status: "CGPA: 7.5 / 10",
-                color: "#0ea5e9",
-              },
-            ].map((edu, i) => (
-              <FadeIn key={i} delay={i * 0.1} className="relative pl-8">
-                <div
-                  className="absolute -left-2.5 top-2 w-4 h-4 rounded-full border-2 border-white dark:border-gray-950 shadow"
-                  style={{ background: edu.color }}
-                />
-                <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-md transition">
-                  <div className="flex flex-col md:flex-row justify-between gap-2">
-                    <div>
-                      <h3 className="text-base font-bold text-gray-900 dark:text-white">
-                        {edu.degree}
-                      </h3>
-                      <p className="text-gray-500 dark:text-gray-400 text-sm mt-0.5">
-                        {edu.school}
-                      </p>
-                    </div>
-                    <div className="text-right flex-shrink-0">
-                      <div className="text-xs text-gray-400">{edu.period}</div>
-                      <div
-                        className="text-sm font-semibold mt-0.5"
-                        style={{ color: edu.color }}
-                      >
-                        {edu.status}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </FadeIn>
+    <div className={dark ? "rs dark" : "rs"}>
+      <style>{CSS}</style>
+      <header className="top">
+        <div className="wrap">
+          <strong>Rakshit Soni</strong>
+          <nav>
+            {NAV.map((n) => (
+              <a key={n} href={"#" + n.toLowerCase()}>{n}</a>
             ))}
-          </div>
-        </section>
+          </nav>
+          <button className="btn" aria-pressed={dark} onClick={() => setDark(!dark)}>
+            {dark ? <FaSun /> : <FaMoon />} {dark ? "Light" : "Dark"}
+          </button>
+        </div>
+      </header>
 
-        {/* ── CERTIFICATIONS ── */}
-        <section
-          id="certifications"
-          className="bg-white dark:bg-gray-900 py-20"
-        >
-          <div className="max-w-6xl mx-auto px-4">
-            {/* Section header */}
-            <FadeIn className="mb-10">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                    Certifications & Badges
-                  </h2>
-                  <p className="text-gray-400 text-sm mt-1">
-                    {CERTS.length} credentials from {PLATFORMS.join(", ")}
-                  </p>
-                  <div className="mt-3 h-1 w-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full" />
-                </div>
-                <a
-                  href="https://www.hackerrank.com/profile/rakshitsoni544"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2ec866]/10 border border-[#2ec866]/30 text-[#2ec866] font-semibold text-sm hover:bg-[#2ec866]/20 transition-all self-start sm:self-auto"
-                >
-                  <FaHackerrank size={16} />
-                  View HackerRank Profile
-                  <FaExternalLinkAlt size={9} />
-                </a>
-              </div>
-            </FadeIn>
-
-            {/* Platform filter */}
-            <FadeIn delay={0.05} className="mb-8">
-              <div className="flex flex-wrap gap-2">
-                {["All", ...PLATFORMS].map((p) => (
-                  <button
-                    key={p}
-                    type="button"
-                    aria-pressed={certFilter === p}
-                    onClick={() => {
-                      setCertFilter(p);
-                      setShowAllCerts(false);
-                    }}
-                    className={`px-4 py-2 rounded-full text-sm font-medium border transition ${
-                      certFilter === p
-                        ? "bg-blue-600 border-blue-600 text-white"
-                        : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-blue-400"
-                    }`}
-                  >
-                    {p}
-                    <span className="ml-2 text-xs opacity-70">
-                      {p === "All" ? CERTS.length : countFor(p)}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </FadeIn>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {visibleCerts.map((cert, i) => (
-                <CertCard key={cert.platform + cert.name} cert={cert} index={i} />
-              ))}
+      <main>
+        <div className="wrap hero">
+          <div>
+            <h1>Rakshit R Soni</h1>
+            <p className="lead">
+              Full stack developer in Ahmedabad. I build web and mobile apps with
+              MERN, Java Spring Boot and Flutter.
+            </p>
+            <div className="row">
+              <a className="btn solid" href="#projects">See my projects</a>
+              <a className="btn" href={RESUME} download><FaDownload /> Download resume</a>
             </div>
-
-            {filteredCerts.length > 9 && (
-              <div className="mt-8 text-center">
-                <button
-                  type="button"
-                  onClick={() => setShowAllCerts(!showAllCerts)}
-                  className="px-5 py-2.5 rounded-full border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-sm font-medium hover:bg-blue-50 dark:hover:bg-blue-900/30 transition"
-                >
-                  {showAllCerts
-                    ? "Show fewer"
-                    : `Show all ${filteredCerts.length} certificates`}
-                </button>
-              </div>
-            )}
-
-            {/* ── MY BADGES (HackerRank style hexagons) ── */}
-            <FadeIn delay={0.1} className="mt-12">
-              <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6">
-                <div className="flex items-center gap-2 mb-6">
-                  <FaMedal className="text-yellow-500" size={18} />
-                  <h3 className="text-base font-bold text-gray-900 dark:text-white">
-                    HackerRank Badges
-                  </h3>
-                  <span className="ml-auto text-xs text-gray-400 bg-gray-100 dark:bg-gray-700 px-2.5 py-1 rounded-full">
-                    {BADGES.length} Badges
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-4 justify-center sm:justify-start">
-                  {BADGES.map((badge, i) => (
-                    <FadeIn key={i} delay={i * 0.06}>
-                      <a
-                        href="https://www.hackerrank.com/profile/rakshitsoni544"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex flex-col items-center gap-2 cursor-pointer"
-                      >
-                        {/* Hexagon badge */}
-                        <div className="relative w-20 h-20 transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-1">
-                          <svg
-                            viewBox="0 0 100 115"
-                            className="w-full h-full drop-shadow-md"
-                          >
-                            <polygon
-                              points="50,5 95,28 95,87 50,110 5,87 5,28"
-                              fill={badge.color}
-                              opacity="0.9"
-                            />
-                            <polygon
-                              points="50,5 95,28 95,87 50,110 5,87 5,28"
-                              fill="none"
-                              stroke="white"
-                              strokeOpacity="0.3"
-                              strokeWidth="2"
-                            />
-                            {/* shine */}
-                            <polygon
-                              points="50,8 92,30 92,50 50,8"
-                              fill="white"
-                              opacity="0.08"
-                            />
-                          </svg>
-                          {/* Badge name inside hex */}
-                          <div className="absolute inset-0 flex flex-col items-center justify-center px-2.5">
-                            <span className="text-[9px] font-bold text-white text-center leading-tight drop-shadow">
-                              {badge.name}
-                            </span>
-                            {/* Stars */}
-                            <div className="flex gap-0.5 mt-1">
-                              {Array.from({ length: badge.stars }).map(
-                                (_, si) => (
-                                  <FaStar
-                                    key={si}
-                                    size={7}
-                                    className="text-white drop-shadow"
-                                  />
-                                ),
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      </a>
-                    </FadeIn>
-                  ))}
-                </div>
-              </div>
-            </FadeIn>
           </div>
-        </section>
+          <img className="photo" src="/Rakshit.webp" alt="Rakshit Soni" />
+        </div>
 
-        {/* ── CONTACT ── */}
-        <section id="contact" className="max-w-6xl mx-auto px-4 py-20">
-          <SectionTitle
-            title="Let's Connect"
-            subtitle="Open to full-time roles, internships & freelance"
-          />
-          <div className="grid md:grid-cols-2 gap-10">
-            <FadeIn className="space-y-5">
-              {[
-                {
-                  icon: <FaEnvelope />,
-                  label: "Email",
-                  value: "rakshitsoni@gmail.com",
-                  href: "mailto:rakshitsoni@gmail.com",
-                },
-                {
-                  icon: <FaPhone />,
-                  label: "Phone",
-                  value: "+91 9638257457",
-                  href: "tel:+919638257457",
-                },
-                {
-                  icon: <FaMapMarkerAlt />,
-                  label: "Location",
-                  value: "Ahmedabad, Gujarat, India",
-                  href: null,
-                },
-                {
-                  icon: <FaClock />,
-                  label: "Availability",
-                  value: "Immediate · Full-time / Part-time / Freelance",
-                  href: null,
-                },
-              ].map((c) => (
-                <div
-                  key={c.label}
-                  className="flex items-center gap-4 bg-gray-50 dark:bg-gray-900 rounded-2xl p-4 border border-gray-100 dark:border-gray-800 hover:shadow-sm transition"
-                >
-                  <div className="w-10 h-10 bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center flex-shrink-0">
-                    {c.icon}
+        <dl className="wrap facts">
+          <div><dt>Looking for</dt><dd>Internship or fresher role</dd></div>
+          <div><dt>Available</dt><dd>Immediately, remote or Ahmedabad</dd></div>
+          <div><dt>Studying</dt><dd>MCA at GLS University, to 2027</dd></div>
+          <div><dt>LeetCode</dt><dd>357+ solved, rating 1416</dd></div>
+        </dl>
+
+        <section id="projects" className="sec">
+          <div className="wrap">
+            <h2>Projects</h2>
+            <div className="feature">
+              <div>
+                <div className="thumb big">
+                  <ProjectPreview type={first.preview} color={first.color} />
+                </div>
+                <h3>{first.title}</h3>
+                <p>{first.desc}</p>
+                <p className="tech">{first.tech.join(", ")}</p>
+                <Links p={first} />
+              </div>
+              <SplitDemo />
+            </div>
+            <div className="list">
+              {projects.map((p) => (
+                <article className="item" key={p.title}>
+                  <div>
+                    <div className="thumb" role="img" aria-label={`${p.title} preview`}>
+                      <ProjectPreview type={p.preview} color={p.color} />
+                    </div>
+                    <h3>{p.title}</h3>
+                    <p className="tech">{p.tech.join(", ")}</p>
                   </div>
                   <div>
-                    <div className="text-xs text-gray-400 uppercase tracking-wide">
-                      {c.label}
-                    </div>
-                    {c.href ? (
-                      <a
-                        href={c.href}
-                        className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
-                      >
-                        {c.value}
-                      </a>
-                    ) : (
-                      <div className="text-sm font-medium text-gray-800 dark:text-gray-200">
-                        {c.value}
-                      </div>
-                    )}
+                    <p>{p.desc}</p>
+                    <Links p={p} />
                   </div>
-                </div>
+                </article>
               ))}
-              <div className="flex flex-wrap gap-3 pt-2">
-                {SOCIAL.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition"
-                  >
-                    {s.icon} {s.label}
-                  </a>
-                ))}
-              </div>
-            </FadeIn>
-            <FadeIn
-              delay={0.15}
-              className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 border border-gray-100 dark:border-gray-800"
-            >
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-5 flex items-center gap-2">
-                <FaEnvelope className="text-blue-600" size={14} /> Send a
-                Message
-              </h3>
-              {sent ? (
-                <div className="flex flex-col items-center justify-center h-48 text-center">
-                  <FaCheckCircle className="text-green-500 text-4xl mb-3" />
-                  <p className="font-medium text-green-600 dark:text-green-400">
-                    Message sent! I'll reply within 24 hours.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <input
-                    type="hidden"
-                    name="subject"
-                    value="📩 New Portfolio Contact Message"
-                  />
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Your Name"
-                    required
-                    className="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-blue-500 transition"
-                  />
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Your Email"
-                    required
-                    className="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-blue-500 transition"
-                  />
-                  <textarea
-                    name="message"
-                    placeholder="Your message..."
-                    rows={4}
-                    required
-                    className="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-blue-500 transition resize-none"
-                  />
-                  <button
-                    type="submit"
-                    disabled={sending}
-                    className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white rounded-xl font-medium text-sm transition active:scale-95 flex items-center justify-center gap-2"
-                  >
-                    {sending ? (
-                      <>
-                        <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />{" "}
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <FaRocket size={12} /> Send Message
-                      </>
-                    )}
-                  </button>
-                </form>
-              )}
-            </FadeIn>
+            </div>
+            <div className="row">
+              <button className="btn" onClick={() => setAllProjects(!allProjects)}>
+                {allProjects ? "Show fewer projects" : `Show all ${PROJECTS.length} projects`}
+              </button>
+            </div>
           </div>
         </section>
 
-        {/* ── FOOTER ── */}
-        <footer className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 py-8">
-          <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div>
-              <span className="font-black text-blue-600 dark:text-blue-400 text-lg">
-                RS.
-              </span>
-              <span className="text-xs text-gray-400 ml-3">
-                © 2026 Rakshit R Soni · Built with React & Tailwind CSS
-              </span>
+        <section id="skills" className="sec alt">
+          <div className="wrap">
+            <h2>Skills</h2>
+            <div className="lines">
+              {SKILLS.map((g) => (
+                <React.Fragment key={g.cat}>
+                  <strong>{g.cat}</strong>
+                  <span>{g.items.map((i) => i.name).join(", ")}</span>
+                </React.Fragment>
+              ))}
             </div>
-            <div className="flex gap-4">
-              {SOCIAL.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={s.label}
-                  className="text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all hover:scale-110 text-lg"
-                >
-                  {s.icon}
+          </div>
+        </section>
+
+        <section id="experience" className="sec">
+          <div className="wrap">
+            <h2>Education and project history</h2>
+            <ol className="time">
+              {[...TIMELINE].reverse().filter((t) => !t.current).map((t) => (
+                <li key={t.title}>
+                  <strong>{t.year}</strong>
+                  <div>
+                    <h3>{t.title}</h3>
+                    <p className="muted">{t.sub}</p>
+                    <p>{t.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="certificates" className="sec alt">
+          <div className="wrap">
+            <h2>Certificates and badges</h2>
+            <div className="chips">
+              {[...PLATFORMS, "All"].map((p) => (
+                <button key={p} className="chip" aria-pressed={filter === p} onClick={() => setFilter(p)}>
+                  {p} ({p === "All" ? CERTS.length : CERTS.filter((c) => c.platform === p).length})
+                </button>
+              ))}
+            </div>
+            <div className="certs">
+              {certs.map((c) => (
+                <a className="cert" key={c.platform + c.name} href={c.link} target="_blank" rel="noopener noreferrer">
+                  <i style={{ color: c.platformColor }}>{c.platform === "Kaggle" ? c.icon : c.platformIcon}</i>
+                  <span>{c.name}<small>{c.platform}</small></span>
                 </a>
               ))}
             </div>
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
-            >
-              ↑ Back to top
-            </button>
+            {filter === "Kaggle" && (
+              <a href={KAGGLE_URL} target="_blank" rel="noopener noreferrer">View my Kaggle profile</a>
+            )}
           </div>
-        </footer>
+        </section>
 
-        {/* ── CONTACT MODAL ── */}
-        {showModal && (
-          <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 px-4"
-            onClick={(e) => e.target === e.currentTarget && setShowModal(false)}
-          >
-            <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-md shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-              <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-gray-800">
-                <h3 className="font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                  <FaEnvelope className="text-blue-600" size={13} /> Contact Me
-                </h3>
-                <button
-                  onClick={() => setShowModal(false)}
-                  className="text-gray-400 hover:text-gray-700 dark:hover:text-white transition p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
-                >
-                  <FaTimes size={13} />
-                </button>
-              </div>
-              <div className="p-5">
-                {sent ? (
-                  <div className="text-center py-10">
-                    <FaCheckCircle className="text-green-500 text-4xl mx-auto mb-3" />
-                    <p className="font-medium text-green-600 dark:text-green-400">
-                      Sent! I'll reply within 24 hours.
-                    </p>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-3">
-                    <input
-                      type="hidden"
-                      name="subject"
-                      value="📩 New Portfolio Contact Message"
-                    />
-                    <input
-                      type="text"
-                      name="name"
-                      placeholder="Your Name"
-                      required
-                      className="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="Your Email"
-                      required
-                      className="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    <textarea
-                      name="message"
-                      placeholder="Your message..."
-                      rows={4}
-                      required
-                      className="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-sm outline-none focus:ring-2 focus:ring-blue-500 resize-none"
-                    />
-                    <button
-                      type="submit"
-                      disabled={sending}
-                      className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2"
-                    >
-                      {sending ? (
-                        <>
-                          <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />{" "}
-                          Sending...
-                        </>
-                      ) : (
-                        <>
-                          <FaRocket size={11} /> Send Message
-                        </>
-                      )}
-                    </button>
-                  </form>
-                )}
+        <section id="contact" className="sec">
+          <div className="wrap two">
+            <div>
+              <h2>Contact me</h2>
+              <p><a href="mailto:rakshitsoni@gmail.com">rakshitsoni@gmail.com</a></p>
+              <p><a href="tel:+919638257457">+91 9638257457</a></p>
+              <div className="row">
+                {SOCIAL.map((x) => (
+                  <a key={x.label} href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a>
+                ))}
               </div>
             </div>
+            <form className="form" onSubmit={send}>
+              <input name="name" required placeholder="Your name" aria-label="Your name" />
+              <input name="email" type="email" required placeholder="Your email" aria-label="Your email" />
+              <textarea name="message" rows={4} required placeholder="Your message" aria-label="Your message" />
+              <button className="btn solid" type="submit" disabled={status === "Sending…"}>Send message</button>
+              <p role="status">{status}</p>
+            </form>
           </div>
-        )}
+        </section>
       </main>
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
